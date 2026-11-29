@@ -1169,3 +1169,22 @@ listed now.
 
 *Checked:* every `.c` in `m5tab5/main` is now in SRCS (a script compares
 the two). *Not checked:* the ESP-IDF build itself, which is the user's.
+
+### u-avoidant-0011 -- CONFIG_ESP_HTTP_CLIENT_SAVE_RESPONSE_HEADERS
+
+The configure stopped:
+
+    CMake Error at managed_components/feckless_abi_network/CMakeLists.txt:88 (message):
+      feckless_abi_network: the network section needs
+        CONFIG_ESP_HTTP_CLIENT_SAVE_RESPONSE_HEADERS=y (esp_http_client_get_response_header)
+
+feckless-libs' u-feckless-0073 (02b8013) makes a boxed app's HTTP client
+the launcher's. The box doesn't call the app's event handler, so the
+app reads response headers through
+`esp_http_client_get_response_header()`, which ESP-IDF has only with this option. The network section's check
+was added with it. Defeatist set it in u-defeatist-0044; this firmware
+didn't. `sdkconfig.defaults` now sets it, with ESP-IDF's default limit
+of 10 kept headers. **`rm sdkconfig`.**
+
+*Checked:* the option name against the section's check. *Not checked:*
+the build, which is the user's; a board.
