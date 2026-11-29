@@ -1188,3 +1188,17 @@ of 10 kept headers. **`rm sdkconfig`.**
 
 *Checked:* the option name against the section's check. *Not checked:*
 the build, which is the user's; a board.
+
+### u-avoidant-0012 -- the saved networks move to the app-neutral store
+
+Avoidant brought the saved-network list up under the "defeatist" namespace,
+the name the whole fleet had settled on -- a store keyed to one of the apps
+it runs. `main.c` now passes `nvs_ns = NULL` (feckless-libs' shared
+`WIFISTORE_NS`, u-feckless-0090) and `migrate_from_ns = "defeatist"`, so the
+launcher and every app it runs share the app-neutral store, and the old
+"defeatist" list is moved into it once. Avoidant's own alternate-launcher
+import (limport.c, 0045) writes through `wifistore_save()`, so it lands in
+the shared store too, with no change there.
+
+*Checked:* the struct passes NULL + the old namespace. *Not checked:* an
+ESP-IDF build; the migration on a board.
