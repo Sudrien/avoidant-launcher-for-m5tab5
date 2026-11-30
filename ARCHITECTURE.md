@@ -1202,3 +1202,25 @@ the shared store too, with no change there.
 
 *Checked:* the struct passes NULL + the old namespace. *Not checked:* an
 ESP-IDF build; the migration on a board.
+
+### u-avoidant-0013 -- ymodem receive on the fast raw writer
+
+`ymodem.c` wrote the received file with `fopen`/`fwrite`, which caps at
+~0.70 MB/s on this board (u-feckless-0092's probe). A firmware image is
+megabytes, so the transfer waited on the card. It writes through
+`storage_writer_*` now -- raw `f_write` from an internal DMA buffer, ~15 MB/s
+on a good card -- so a `rb`/`rz` upload is bounded by the serial link, not the
+card. The ymodem blocks (128/1024 B) accumulate in the writer's 64 KB buffer
+and flush in one go. Open/write/close only; the rename on success is
+unchanged.
+
+The other writers considered stay as they are: the tile cache's blob is read
+*and* written (the write-only buffered writer would hide a just-written tile
+from a read) and its writes arrive at network speed anyway, never near the
+card ceiling; the media catalog is ~64 KB a reindex; and `spell_build` is
+`#ifdef SPELL_HOST`, a PC tool. The recorder's real-time FLAC trickle is well
+under the ceiling.
+
+*Checked:* the swap is open/write/close only (`storage_writer_close` is
+NULL-safe, matching the old `if (f) fclose`). *Not checked:* an ESP-IDF
+build; an upload on a board.

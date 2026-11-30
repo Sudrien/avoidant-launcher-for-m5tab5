@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: MIT
  */
 #include "ymodem.h"
+#include "storage_write.h"   /* u-avoidant-0013: fast raw writes to the card */
 
 #include <errno.h>
 #include <stdio.h>
@@ -123,7 +124,7 @@ bool ymodem_receive(const ymodem_io_t *io, const char *dir, bool overwrite,
     memset(out, 0, sizeof *out);
     const uint8_t ask = streaming ? 'G' : 'C';
 
-    FILE *f = NULL;
+    storage_writer_t *f = NULL;
     char path[512] = "", part[520] = "";
     bool first_file = true;
 
@@ -165,7 +166,7 @@ bool ymodem_receive(const ymodem_io_t *io, const char *dir, bool overwrite,
             FAIL("%.100s exists (rb -f to replace)", name);
         }
         make_parents(dir, path);
-        f = fopen(part, "wb");
+        f = storage_writer_open(part, "wb", STORAGE_IO_BACKGROUND);   /* u-avoidant-0013 */
         if (!f) {
             cancel(r);
             FAIL("cannot create %.100s: %s", part, strerror(errno));
@@ -187,7 +188,7 @@ bool ymodem_receive(const ymodem_io_t *io, const char *dir, bool overwrite,
             if (b == B_DATA && seq == expect) {
                 size_t keep = len;
                 if (total && done + keep > total) keep = (size_t)(total - done);
-                if (keep && fwrite(r->blk + 3, 1, keep, f) != keep) {
+                if (keep && storage_writer_write(f, r->blk + 3, keep) != keep) {
                     cancel(r);
                     FAIL("write failed: %s", strerror(errno));
                 }
@@ -222,7 +223,7 @@ bool ymodem_receive(const ymodem_io_t *io, const char *dir, bool overwrite,
         }
         put1(r, ACK);
 
-        if (fclose(f) != 0) { f = NULL; FAIL("write failed closing %.100s", name); }
+        if (storage_writer_close(f) != ESP_OK) { f = NULL; FAIL("write failed closing %.100s", name); }
         f = NULL;
         if (total && done != total) FAIL("%.100s: %llu of %llu bytes", name,
                                          (unsigned long long)done, (unsigned long long)total);
@@ -235,7 +236,7 @@ bool ymodem_receive(const ymodem_io_t *io, const char *dir, bool overwrite,
     }
 
 fail:
-    if (f) fclose(f);
+    if (f) storage_writer_close(f);
     if (part[0]) unlink(part);
     return false;
 }
