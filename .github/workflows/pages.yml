@@ -71,6 +71,7 @@ jobs:
             errant-moving-map-for-m5tab5
             lothesome-audio-analyzer-for-m5tab5
             spurious-dictionary-reader
+            jinxed-writer-for-m5tab5
         run: |
           mkdir -p _site/firmware
           : > _site/firmware/list.tsv

@@ -812,6 +812,14 @@ the later one is what happened.
   named on both sides -- the layout deploy-pages documents, and the fix
   Unprofitable Mahjong made for the same error (its 4de05d4). Not run: a
   session cannot run the workflow.
+- **0061** pages.yml: Jinxed Writer on the flasher. `jinxed-writer-for-m5tab5`
+  joins the projects whose newest release's `_standalone.bin` the site
+  carries; its first release comes from its 0058, the workflow it did not
+  have. No `.elf`: Jinxed's editor ELF calls Jinxed's own .bin for the
+  keyboard, the sender, power and settings, so Avoidant could not run it,
+  and its release does not publish one. Not in deps.yml: Jinxed does not
+  commit its `dependencies.lock`, and depcheck.py has nothing to read
+  without one. Not run.
 
 
 ## The `umode` branch
