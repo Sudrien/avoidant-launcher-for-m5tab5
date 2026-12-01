@@ -789,6 +789,20 @@ the later one is what happened.
   the pin move is the next patch, once the tag exists. `rm sdkconfig`
   before the next build; `grep LIBC_PICOLIBC sdkconfig` shows `=y` when it
   took (nothing is logged). Not built.
+- **0059** m5tab5: a boxed app that ends asking for a power off gets one.
+  Defeatist Music Player's Power off and its low-battery power off end the
+  app with `feckless_box_end_wish(POWER_OFF)` (u-feckless-0087, its
+  u-defeatist-0055), because the pulse to the power controller is raw I2C
+  and a box cannot give it. Avoidant never read the wish, so both came back
+  to the menu with the board on -- on a low battery, draining it.
+  `run_boxed()` now takes `feckless_box_calls_wish()` after the app ends,
+  whatever the reason (an app ends by `esp_restart()`, which the box answers
+  by retiring it), before `feckless_box_calls_end()`; on POWER_OFF it logs
+  `<name> asked for a power off` and runs `power_off()`: the panel dark,
+  the ten toggles of 0x44's P4, then deep sleep for external power -- the
+  same as Defeatist's standalone.c. LAUNCHER, RESTART and nothing are the
+  menu, as before. Not built. What to look for: `asked for a power off`,
+  then `powering off, as the app asked`, and the board off on battery.
 
 
 ## The `umode` branch

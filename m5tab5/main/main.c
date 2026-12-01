@@ -23,6 +23,7 @@
 #include "esp_log.h"
 #include "esp_lcd_panel_ops.h"
 #include "esp_system.h"
+#include "esp_sleep.h"          /* 0059 */
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -488,6 +489,54 @@ static void box_log_where(const feckless_umode_app_t *app, const char *name,
 }
 
 /* Takes image; frees it either way. */
+/*
+ * 0059: power off, for a boxed app that ended asking for it
+ * (feckless_box_end_wish(), u-feckless-0087) -- Defeatist's Power off and
+ * its low-battery power off, which a box cannot do itself: the pulse is
+ * raw I2C. The PMS150 cuts the supply when P4 of the expander at 0x44 is
+ * toggled, M5Unified's ten writes 50 ms apart; on battery the rail goes
+ * somewhere in the loop, and on external power the controller holds it,
+ * so deep sleep takes the SoC dark instead. The same as Defeatist's
+ * standalone.c, its own launcher. The app saved its settings before it
+ * ended.
+ */
+#define PWROFF_PULSE_BIT    (1u << 4)
+#define PWROFF_I2C_MS       (1000)
+
+static void blank_on_restart(void);
+
+static void power_off(void)
+{
+    ESP_LOGW(TAG, "powering off, as the app asked");
+    blank_on_restart();
+    i2c_master_dev_handle_t exp2 = tab5io_exp2();
+    if (exp2) {
+        const uint8_t setup[][2] = {
+            { PI4IOE_REG_IO_DIR,     1 },     /* output        */
+            { PI4IOE_REG_OUT_HIGH_Z, 0 },     /* out of high-Z */
+        };
+        for (size_t i = 0; i < sizeof setup / sizeof setup[0]; i++) {
+            uint8_t reg = setup[i][0], val = 0;
+            if (i2c_master_transmit_receive(exp2, &reg, 1, &val, 1, PWROFF_I2C_MS) != ESP_OK) continue;
+            val = setup[i][1] ? (uint8_t)(val | PWROFF_PULSE_BIT) : (uint8_t)(val & (uint8_t)~PWROFF_PULSE_BIT);
+            const uint8_t w[2] = { reg, val };
+            (void)i2c_master_transmit(exp2, w, sizeof w, PWROFF_I2C_MS);
+        }
+        uint8_t reg = PI4IOE_REG_OUT_SET, out = 0;
+        if (i2c_master_transmit_receive(exp2, &reg, 1, &out, 1, PWROFF_I2C_MS) == ESP_OK) {
+            for (int i = 0; i < 10; i++) {
+                const uint8_t v = (i & 1) ? (uint8_t)(out | PWROFF_PULSE_BIT) : (uint8_t)(out & (uint8_t)~PWROFF_PULSE_BIT);
+                const uint8_t w[2] = { PI4IOE_REG_OUT_SET, v };
+                (void)i2c_master_transmit(exp2, w, sizeof w, PWROFF_I2C_MS);
+                vTaskDelay(pdMS_TO_TICKS(50));
+            }
+        }
+    } else {
+        ESP_LOGE(TAG, "power off: expander 0x44 not up");
+    }
+    esp_deep_sleep_start();
+}
+
 static void run_boxed(const char *name, uint8_t *image, size_t len)
 {
     /* The stack guard's one interrupt source, out of every core's routing,
@@ -556,7 +605,16 @@ static void run_boxed(const char *name, uint8_t *image, size_t len)
         box_log_where(app, name, &end);
     }
     feckless_umode_unload(app);
+    /* 0059: what it meant by ending, taken once, before the box's state
+     * is let go, whatever the end's reason: the app ends by esp_restart(),
+     * which the box answers by retiring it (KILLED). Power off is done here; back to the launcher, and an app
+     * that said nothing, are the menu as before. Restart is not offered:
+     * the menu is one tap from running it again. */
+    const feckless_box_wish_t wish = feckless_box_calls_wish();
     feckless_box_calls_end();                   /* its files, its storage lease and hold */
+    if (wish != FECKLESS_BOX_WISH_NONE) ESP_LOGI(TAG, "%s asked for %s", name,
+        wish == FECKLESS_BOX_WISH_POWER_OFF ? "a power off" : wish == FECKLESS_BOX_WISH_LAUNCHER ? "the launcher" : "a restart");
+    if (wish == FECKLESS_BOX_WISH_POWER_OFF) power_off();
 
     lcd_backlight_set(BRIGHTNESS);              /* the app may have set its own */
     clock_net_start();
