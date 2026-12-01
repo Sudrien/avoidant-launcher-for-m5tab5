@@ -821,6 +821,18 @@ the later one is what happened.
   commit its `dependencies.lock`, and depcheck.py has nothing to read
   without one. Not run.
 
+- **0062** m5tab5: feckless-libs v0.12.0, and mail for a boxed app. Every
+  feckless pin v0.11.0 -> v0.12.0 (`main/idf_component.yml`), which gives a
+  boxed app a USB keyboard (feckless 9019, 9020: the box registers its
+  kbd.c when the app calls `kbd_init()`, before or after this launcher
+  started the port), `mailsend()` (9021) and the RX8130's wake alarm
+  (9022) -- what Jinxed Writer's ELF needs to run here (its 0059).
+  `feckless_mail` joins the manifest and main's requirements, since the box
+  answers `feckless_box_mailsend` only where the launcher links it. A
+  manifest change: the lock resolves afresh; **needs** the v0.12.0 tag.
+  And 0061's "no `.elf`" no longer holds: Jinxed's 0059 makes its ELF the
+  whole writer and its releases publish it, which pages.yml already
+  fetches with every project's. Not built.
 
 ## The `umode` branch
 

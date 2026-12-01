@@ -27,4 +27,5 @@ idf_component_register(
              feckless_network_handler                # 0045: wifistore_save()
              feckless_keyboard                       # 0051
              feckless_umode feckless_box_calls       # u-avoidant-0001: apps in a box
+             feckless_mail                           # 0062: mailsend() for a boxed app
 )
