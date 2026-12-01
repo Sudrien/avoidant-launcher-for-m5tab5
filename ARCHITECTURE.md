@@ -803,6 +803,15 @@ the later one is what happened.
   same as Defeatist's standalone.c. LAUNCHER, RESTART and nothing are the
   menu, as before. Not built. What to look for: `asked for a power off`,
   then `powering off, as the app asked`, and the board off on battery.
+- **0060** pages.yml: build and deploy in two jobs. The deploy failed with
+  `No artifacts named "github-pages" were found for this workflow run`
+  (run 46737354758), seconds after the same job had uploaded it. Now
+  `build` checks out, fetches the firmware, assembles `_site` and uploads
+  it (`upload-pages-artifact@v4`, which leaves out dotfiles; web/ has
+  none), and `deploy` needs it and runs `deploy-pages` with the artifact
+  named on both sides -- the layout deploy-pages documents, and the fix
+  Unprofitable Mahjong made for the same error (its 4de05d4). Not run: a
+  session cannot run the workflow.
 
 
 ## The `umode` branch
