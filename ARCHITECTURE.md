@@ -833,6 +833,13 @@ the later one is what happened.
   And 0061's "no `.elf`" no longer holds: Jinxed's 0059 makes its ELF the
   whole writer and its releases publish it, which pages.yml already
   fetches with every project's. Not built.
+- **0063** web: every published app at once. Step 3's app list starts
+  with "All N apps" when the page carries more than one; chosen, each
+  `.elf` is fetched and checked against its SHA-256 and the lot goes as
+  one YMODEM batch, which the send already did for several files from the
+  computer: the ABI check, the free space, the skip of a file already
+  there and identical, and the read-back each cover every file. Not run
+  against a Tab5.
 
 ## The `umode` branch
 

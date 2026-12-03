@@ -52,7 +52,7 @@ happens.</p>
 <label><input type="radio" name="sendsrc" value="fw" checked> The firmware chosen in step 1</label>
 <label><input type="radio" name="sendsrc" value="files"> Files from this computer:
   <input type="file" id="sendfiles" multiple></label>
-<label><input type="radio" name="sendsrc" value="app"> An app for Avoidant:
+<label><input type="radio" name="sendsrc" value="app"> An app for Avoidant, or all of them:
   <select id="sendapp"><option value="">none published</option></select></label>
 <p class="muted">An <code>.elf</code> is checked before it is sent: it must be an
 app (built with <code>feckless_abi_elf()</code>, not an IDF build's own
@@ -738,12 +738,20 @@ async function consoleSession(p) {
 function showApps() {
   const sel = $('sendapp');
   if (!apps.length) return;
-  sel.replaceChildren(...apps.map((f, i) => {
+  const opts = apps.map((f, i) => {
     const o = document.createElement('option');
     o.value = i;
     o.textContent = f.project + ' ' + f.tag + ' (' + kb(f.size) + ', ABI v' + f.abi + ')';
     return o;
-  }));
+  });
+  // 0063: every published app in one YMODEM batch
+  if (apps.length > 1) {
+    const all = document.createElement('option');
+    all.value = 'all';
+    all.textContent = 'All ' + apps.length + ' apps (' + kb(apps.reduce((n, f) => n + f.size, 0)) + ')';
+    opts.unshift(all);
+  }
+  sel.replaceChildren(...opts);
 }
 $('sendapp').onchange = () => {
   document.querySelector('input[name=sendsrc][value=app]').checked = true;
@@ -807,13 +815,18 @@ async function filesToSend() {
     return [{ name, data: img.data }];
   }
   if (document.querySelector('input[name=sendsrc]:checked').value === 'app') {
-    const a = apps[+$('sendapp').value];
-    if (!a) throw new Error('No app was published with this page. An .elf from this computer still works.');
-    const res = await fetch('firmware/' + a.path, { cache: 'no-cache' });
-    if (!res.ok) throw new Error('Could not fetch ' + a.file + ' (' + res.status + ').');
-    const data = new Uint8Array(await res.arrayBuffer());
-    if (await sha256(data) !== a.sha256) throw new Error(a.file + ' did not arrive whole: its SHA-256 differs.');
-    return [{ name: a.file, data }];
+    const v = $('sendapp').value;
+    const chosen = v === 'all' ? apps : [apps[+v]].filter(Boolean);
+    if (!chosen.length) throw new Error('No app was published with this page. An .elf from this computer still works.');
+    // 0063: one or all, each fetched and checked; the rest of the send
+    // already takes a batch (YMODEM sends file after file in one session)
+    return Promise.all(chosen.map(async a => {
+      const res = await fetch('firmware/' + a.path, { cache: 'no-cache' });
+      if (!res.ok) throw new Error('Could not fetch ' + a.file + ' (' + res.status + ').');
+      const data = new Uint8Array(await res.arrayBuffer());
+      if (await sha256(data) !== a.sha256) throw new Error(a.file + ' did not arrive whole: its SHA-256 differs.');
+      return { name: a.file, data };
+    }));
   }
   const list = [...$('sendfiles').files];
   if (!list.length) throw new Error('Choose the files to send.');
