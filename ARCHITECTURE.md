@@ -849,6 +849,15 @@ the later one is what happened.
   LAUNCHER wish brings its menu back, as any end but a power off does.
   A manifest change: the lock resolves afresh; **needs** the v0.13.0 tag.
   Not built.
+- **0065** m5tab5: Power off in the settings. Avoidant went off only when
+  a boxed app asked as it ended (0059); from its own menu there was no way
+  but the hardware. The settings' footer is Back and, at its right, a red
+  Power off, a third of the row, which runs 0059's `power_off()`: the panel
+  dark, the ten toggles of 0x44's P4, deep sleep on external power. Behind
+  the gear, so two taps from the menu. Its log line is `powering off`
+  now, for both ways in, after `power off, from the settings` or the
+  app's wish. Not built (main.c compiles with IDF 6.1.1's compiler but for
+  libversions.h, which the build writes).
 
 ## The `umode` branch
 

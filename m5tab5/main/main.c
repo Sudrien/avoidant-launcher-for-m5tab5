@@ -196,7 +196,12 @@ static const struct { esp_log_level_t level; const char *name; } k_levels[] = {
  * it the libraries this build was made from, with their versions and
  * licences, from libversions.h. A tap on a level applies it at once and
  * keeps it. Back returns to the menu.
+ *
+ * 0065: and Power off, beside Back: the board off from Avoidant itself,
+ * which until now went off only when an app asked as it ended. Two taps
+ * from the menu, the gear and this, so a stray one does not do it.
  */
+static void power_off(void);
 static void settings_page(void)
 {
     const int lscale = SCALE - 1, lh = GFX_GLYPH_H(lscale) + 10;
@@ -252,11 +257,18 @@ static void settings_page(void)
             gfx_draw_text(cx1, y, more, lscale, W - 2 * PAD, C_DIM);
         }
 
-        button(PAD, fy, W - 2 * PAD, fh, "Back", C_BTN);
+        /* 0065: Back, and Power off at its right, a third of the row */
+        const int pw = (W - 3 * PAD) / 3, bkw = W - 3 * PAD - pw;
+        button(PAD, fy, bkw, fh, "Back", C_BTN);
+        button(2 * PAD + bkw, fy, pw, fh, "Power off", C_BAD);
         show();
 
         int x, ty;
         wait_tap(&x, &ty, -1);
+        if (hit(x, ty, 2 * PAD + bkw - PAD / 2, H - FOOT_H, W, FOOT_H)) {
+            ESP_LOGW(TAG, "power off, from the settings");
+            power_off();
+        }
         if (hit(x, ty, 0, H - FOOT_H, W, FOOT_H)) return;
         if (hit(x, ty, PAD, iy, W - 2 * PAD, ih)) { wifiui_page(); continue; }    /* 0051 */
         for (int i = 0; i < N_LEVELS; i++)
@@ -498,7 +510,8 @@ static void box_log_where(const feckless_umode_app_t *app, const char *name,
  * somewhere in the loop, and on external power the controller holds it,
  * so deep sleep takes the SoC dark instead. The same as Defeatist's
  * standalone.c, its own launcher. The app saved its settings before it
- * ended.
+ * ended. 0065: and the settings' Power off; Avoidant's own settings are in
+ * NVS, written as they change, and nothing on the card is open then.
  */
 #define PWROFF_PULSE_BIT    (1u << 4)
 #define PWROFF_I2C_MS       (1000)
@@ -507,7 +520,7 @@ static void blank_on_restart(void);
 
 static void power_off(void)
 {
-    ESP_LOGW(TAG, "powering off, as the app asked");
+    ESP_LOGW(TAG, "powering off");
     blank_on_restart();
     i2c_master_dev_handle_t exp2 = tab5io_exp2();
     if (exp2) {
