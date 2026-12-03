@@ -840,6 +840,15 @@ the later one is what happened.
   computer: the ABI check, the free space, the skip of a file already
   there and identical, and the read-back each cover every file. Not run
   against a Tab5.
+- **0064** m5tab5: feckless-libs v0.13.0, so a boxed app can ask whether
+  a launcher is above it. Every feckless pin v0.12.0 -> v0.13.0; its box
+  answers `feckless_launcher_kind` and `feckless_launcher_present`
+  (feckless 9023), which every app's "Exit to launcher" asks before it
+  draws itself. Avoidant does not link `feckless_launcher`, so the answer
+  is HOSTED -- true: it is the launcher, and the app ending with the
+  LAUNCHER wish brings its menu back, as any end but a power off does.
+  A manifest change: the lock resolves afresh; **needs** the v0.13.0 tag.
+  Not built.
 
 ## The `umode` branch
 
