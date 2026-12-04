@@ -1292,3 +1292,15 @@ under the ceiling.
 *Checked:* the swap is open/write/close only (`storage_writer_close` is
 NULL-safe, matching the old `if (f) fclose`). *Not checked:* an ESP-IDF
 build; an upload on a board.
+
+### u-avoidant-0014 -- feckless-libs followed at main
+
+feckless-libs has one branch now, main (its 9029); `v0.13.x` is deleted, so
+a build pinned to it no longer resolves. The 21 feckless pins in
+`m5tab5/main/idf_component.yml` go from `version: "v0.13.x"` to
+`version: "main"`.
+
+**A manifest change: the next build re-resolves `dependencies.lock`.** It
+should move every feckless component from 7e35ac0 to main's head (v0.13.2,
+aac2260 at the time of writing); read the rest of its diff before
+committing it. *Not checked:* the re-resolve, a build.
