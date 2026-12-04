@@ -858,6 +858,14 @@ the later one is what happened.
   now, for both ways in, after `power off, from the settings` or the
   app's wish. Not built (main.c compiles with IDF 6.1.1's compiler but for
   libversions.h, which the build writes).
+- **0066** README.md, m5tab5/README.md: brought up to date. The
+  launcher's README now covers `.elf` apps (boxed or trusted, *Uses*),
+  the settings page (log level, Wi-Fi networks and M5Launcher's import,
+  Libraries, Power off), the boot join for NTP and the RTC, `help` and
+  `version`'s ABI line, the feckless pins following `main` rather than a
+  tag, and the vendored esp_ipa's licence; "a few hundred lines" went.
+  The top README notes boxes, and that depcheck runs from the root.
+  Documentation only.
 
 ## The `umode` branch
 

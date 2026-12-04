@@ -4,17 +4,18 @@ A minimal launcher for the M5Stack Tab5 (ESP32-P4): pick a `.bin` on
 the microSD card or a USB drive, it is written to the `app2` slot and
 booted -- in the
 manner of [bmorcelli/Launcher](https://github.com/bmorcelli/Launcher),
-in a few hundred lines of plain ESP-IDF.
+in plain ESP-IDF. Or pick an `.elf` built against the feckless ABI and
+it runs at once, from the card, with app2 left as it was.
 
 ## Using it
 
 At power-on, if `app2` holds an app, Avoidant boots it after three
 seconds unless the screen is touched. Otherwise, or after a touch, it
 lists the microSD card and the USB drive (FAT32 or exFAT, either or
-both), then their folders and `.bin` files. Plugging or pulling one
-updates the list. Tap a folder to open it, a
-`.bin` to install and boot it; *Boot app2* at the top runs what is
-already there without writing anything.
+both), then their folders and their `.bin` and `.elf` files. Plugging
+or pulling one updates the list. Tap a folder to open it, a
+`.bin` to install and boot it, an `.elf` to run it; *Boot app2* at the
+top runs what is already there without writing anything.
 
 A `.bin` can be either
 
@@ -26,6 +27,43 @@ A `.bin` can be either
 
 Either way it must be built for the ESP32-P4, fit in 3 MB, and verify
 after writing; otherwise nothing is booted and the menu says why.
+
+An `.elf` is an app built against the
+[feckless ABI](https://github.com/Sudrien/feckless-libs-for-m5tab5/tree/main/components/feckless_abi),
+run in place: nothing is written to flash. The list shows which of two
+ways it runs, read from what it imports:
+
+- **in a box** (built with `feckless_abi_box_elf()`): RISC-V user mode,
+  in one block of PSRAM the PMP grants it and nothing else, reaching
+  the board only through calls Avoidant answers. A fault ends the app,
+  not the launcher, and the menu comes back. Its settings are kept in
+  an NVS namespace named after its file (`defeatist_boxed.app.elf` ->
+  `defeatist`).
+- **trusted** (ABI v1, in amber): the whole board, as before boxes.
+
+Before it runs, *Uses* lists what its ELF would use -- files read or
+written, NVS, audio, camera, network and so on -- and the paths and
+file types named in it. A boxed app that ends asking for a power off
+gets one; any other end comes back to the menu.
+
+## Settings
+
+The gear at the top right of the menu opens them:
+
+- **Console log level** -- what reaches the USB-C port, Avoidant's and a
+  running app's; WARN until set. A transfer silences it regardless.
+- **Wi-Fi networks** -- add from a scan with the on-screen keyboard,
+  forget, or import M5Launcher's saved networks from its
+  `/config.conf` on the card (the key is found in the M5Launcher `.bin`
+  it was installed from). The list is shared with the apps Avoidant
+  runs.
+- **Libraries** -- each module built in, its version and its licence.
+- **Power off**.
+
+At boot Avoidant joins the strongest saved network in range, if any,
+for NTP, and keeps the time on the Tab5's RTC, so an app run without a
+network still starts from a synced clock. The radio is taken down
+before an app gets the board.
 
 ## Getting back
 
@@ -74,7 +112,8 @@ The USB-C port carries a line console. Each reply ends with a line
 starting `OK` or `ERR`. Paths start with the volume: `/sd/...` for the
 card, `/usb/...` for the drive.
 
-    version              Avoidant <version>
+    version              Avoidant <version>, then ABI feckless v<n>
+    help                 the command list
     whoami               M5Stack Tab5
     echo <text>          ECHO <SHA-256 of text>: is anything else reading?
     vols                 VOL sd mounted total=<bytes> free=<bytes> |
@@ -132,7 +171,8 @@ ESP-IDF 6.1 or later:
 The panel, backlight, text, IO expanders, touch, USB host, the card and
 the drive, and the ABI that .elf apps run on, come from
 [feckless-libs-for-m5tab5](https://github.com/Sudrien/feckless-libs-for-m5tab5)'s
-components, all pinned at one tag in `main/idf_component.yml`.
+components, all named in `main/idf_component.yml` at feckless-libs'
+`main` branch; `dependencies.lock` records the commit each build used.
 
 exFAT is built in: feckless-libs' `fatfs` component patches this IDF's
 FatFs at configure time. `CONFIG_FECKLESS_FATFS_EXFAT=n` builds FAT32
@@ -143,7 +183,10 @@ Licences other than MIT: feckless-libs' `usb_host_msc` and
 `usb_host_uac` are Espressif's esp-usb class drivers, Apache-2.0, with
 the Tab5's fixes (their own licence files and change notes inside). The
 exFAT fatfs is IDF's component (Apache-2.0) around ChaN's FatFs (a
-BSD-style notice that travels with it). Ark12 in the graphics handler is SIL OFL-1.1. The panel is the rev 2 Tab5's
+BSD-style notice that travels with it). `components/esp_ipa` is
+Espressif's ISP algorithms, vendored for the P4's pre-v3 silicon
+(ESPRESSIF MIT; its VENDORED.md says why), and `camera/` holds the
+camera's tuning (the same licence; its README says what changed). Ark12 in the graphics handler is SIL OFL-1.1. The panel is the rev 2 Tab5's
 ST7121; a rev 1 board's ILI9881C stays dark.
 
 MIT License; see [LICENSE](../LICENSE).

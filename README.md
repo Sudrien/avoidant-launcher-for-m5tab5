@@ -6,8 +6,9 @@ Two things for the M5Stack Tab5 (ESP32-P4):
   `.bin` on the microSD card or a USB drive (FAT32 or exFAT) and it is
   written to the `app2` slot and booted. Or pick an `.elf` built against
   the [feckless ABI](https://github.com/Sudrien/feckless-libs-for-m5tab5/tree/main/components/feckless_abi)
-  and it runs at once, with no install and no restart. A console on the
-  USB-C port sends files to either.
+  and it runs at once, with no install and no restart -- in a box of its
+  own, if built for one. A console on the USB-C port sends files to
+  either.
 - **[web/](web/)** -- a web flasher, over the Tab5's USB-C port.
 
 **Open the flasher: <https://sudrien.github.io/avoidant-launcher-for-m5tab5/>**
@@ -48,7 +49,7 @@ Every Monday, `.github/workflows/deps.yml` runs `tools/depcheck.py` on
 each Tab5 project's `dependencies.lock` -- against the Espressif
 registry, the projects' git remotes and ESP-IDF's tags -- and keeps one
 open issue here, "Dependency updates", saying what is newer. It changes
-nothing in the projects. Locally, from a project's directory:
+nothing in the projects. Locally, from this repository's root:
 
     python3 tools/depcheck.py m5tab5
 
