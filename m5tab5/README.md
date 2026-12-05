@@ -112,7 +112,8 @@ The USB-C port carries a line console. Each reply ends with a line
 starting `OK` or `ERR`. Paths start with the volume: `/sd/...` for the
 card, `/usb/...` for the drive.
 
-    version              Avoidant <version>, then ABI feckless v<n>
+    version              Avoidant <version>, ABI feckless v<n>,
+                         CONSOLE feckless <n>, then OK
     help                 the command list
     whoami               M5Stack Tab5
     echo <text>          ECHO <SHA-256 of text>: is anything else reading?
@@ -144,7 +145,8 @@ waiting for an acknowledgement per block: much faster. It is safe
 because, during a transfer, Avoidant reads the USB port's hardware
 FIFO itself rather than through ESP-IDF's driver, so USB's own flow
 control holds the sender back while the card is busy (the driver would
-drop the bytes instead -- see main/console.c). A sender that does not
+drop the bytes instead -- see feckless_console's src/console.c). A
+sender that does not
 know G will not start, so leave `-g` off for those.
 
 A file that is already there stops the batch unless `-f` is given. Each
@@ -153,6 +155,10 @@ transfer that fails leaves nothing under the name. A name may contain
 `/`, and lands in that subdirectory. YMODEM's CRC covers the cable, not
 the card: `sha256 <path>` reads the file back, for comparing with the
 sender's.
+
+The console is feckless-libs' `feckless_console` (its 9030), which any
+firmware can run; Avoidant adds `install`, `boot` and `reboot`
+(u-avoidant-0015).
 
 While a transfer or an install runs, the Tab5 shows what is being
 written, where, and how far it has got, and the console prints no logs

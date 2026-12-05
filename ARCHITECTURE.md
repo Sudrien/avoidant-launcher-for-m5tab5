@@ -1312,3 +1312,36 @@ a build pinned to it no longer resolves. The 21 feckless pins in
 should move every feckless component from 7e35ac0 to main's head (v0.13.2,
 aac2260 at the time of writing); read the rest of its diff before
 committing it. *Not checked:* the re-resolve, a build.
+
+### u-avoidant-0015 -- the console moves to feckless_console
+
+The console's line reader, file commands and YMODEM receiver are
+feckless-libs' `feckless_console` now (its 9030 and 9031), moved there
+so an app's own `.bin` can take files over the cable too -- Errant
+Moving Map's, beside the map. `main/console.c` keeps what is Avoidant's
+and hands it to `fcon_start()`: the title, the "ABI feckless v<n>" line,
+install, boot and reboot, work_lock around volume work, and the log
+level from the settings page. `ymodem.c`, `ymodem.h` and `xfer.c` go;
+`vol.c` and `xfer.h` keep their names for the rest of Avoidant, as
+wrappers of the component's. The protocol is unchanged but for one more
+line in `version`'s answer, "CONSOLE feckless 1", before OK.
+
+From the component: a reply is one write and the logs are off while a
+command answers, so a log line no longer tears one; and the logs go off
+before `READY`, not after.
+
+The web flasher sends to any firmware whose `version` answer has the
+CONSOLE line, taking its title from the line before it (not a log line,
+not the ABI line); install and boot, and the .elf ABI check, stay
+Avoidant's. `test/ymodem/` keeps send.mjs (web/ymodem.js against the
+receiver) and builds rx_host from the component (`FECKLESS=`, default
+managed_components/feckless_console); rx_host.c and run.sh moved there.
+
+**A manifest change: the next build re-resolves `dependencies.lock`**,
+adding feckless_console; read its diff before committing it.
+
+*Checked:* send.mjs against the component's receiver (every case passes);
+the page's new version parsing in Node, on Avoidant's answer old and
+new, Errant's with a log line before its title, and a bare one;
+console.c and vol.c compiled for the P4 against ESP-IDF 6.1.1, -Werror.
+*Not checked:* a full build, which needs the registry; a Tab5.

@@ -145,11 +145,16 @@ its destination (the same file is skipped, a different one replaced),
 `rb -gf <dir>`, then YMODEM-G from `web/ymodem.js` on the session's raw
 bytes, the Tab5's `OK`/`ERR` verdict, and `sha256` again to check each
 file landed. `EVENT` and `VOL` lines, in any session or the output view,
-keep the storage line current. `m5tab5/main/console.h` is the protocol.
+keep the storage line current. feckless-libs' `feckless_console.h` is the
+protocol, and `m5tab5/main/console.h` Avoidant's own commands in it
+(u-avoidant-0015). The page sends to any firmware whose `version` answer
+has `CONSOLE feckless <n>` (an app's .bin running the same console, as
+Errant Moving Map's does); install and boot only to Avoidant.
 
-`web/ymodem.js` and `m5tab5/main/ymodem.c` are tested against each other
-by `m5tab5/test/ymodem/send.mjs`, and the receiver against lrzsz's `sz`
-by `run.sh`. The page itself has been run in headless Chromium against
+`web/ymodem.js` and the receiver (feckless_console's `src/ymodem.c`) are
+tested against each other by `m5tab5/test/ymodem/send.mjs`, and the
+receiver against lrzsz's `sz` by feckless_console's own `test/run.sh`.
+The page itself has been run in headless Chromium against
 a fake Web Serial port (a stand-in console handing `rb` to the same
 receiver), but that test is not in the tree yet.
 

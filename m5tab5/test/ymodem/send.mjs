@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT
 //
 // send.mjs -- web/ymodem.js, the sender the web flasher runs, against
-// main/ymodem.c on the host (rx_host). Node 18 or later.
+// feckless_console's src/ymodem.c on the host (rx_host; see the Makefile).
+// Node 18 or later.
 //
 //   make && node send.mjs
 import { spawn } from 'node:child_process';

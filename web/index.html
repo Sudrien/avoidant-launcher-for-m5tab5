@@ -49,6 +49,10 @@ built against the <a href="https://github.com/Sudrien/feckless-libs-for-m5tab5/t
 ABI</a>: Avoidant lists it in green and runs it from the card, without
 installing it. Avoidant shows what is being written while it
 happens.</p>
+<p class="muted">An app's own firmware that runs the same console
+(<a href="https://github.com/Sudrien/feckless-libs-for-m5tab5/tree/main/components/feckless_console">feckless_console</a>)
+takes files too, while the app runs -- Errant Moving Map's, for its maps.
+It cannot install a <code>.bin</code>; Avoidant can.</p>
 <label><input type="radio" name="sendsrc" value="fw" checked> The firmware chosen in step 1</label>
 <label><input type="radio" name="sendsrc" value="files"> Files from this computer:
   <input type="file" id="sendfiles" multiple></label>
@@ -732,7 +736,7 @@ async function consoleSession(p) {
   return s;
 }
 
-// ---- step 3: to the card or drive, through Avoidant ---------------------
+// ---- step 3: to the card or drive, through Avoidant (or feckless_console) -
 
 // 0029: the published apps, in step 3's list.
 function showApps() {
@@ -866,12 +870,17 @@ $('send').onclick = async () => {
     opened = Date.now();
     s = await consoleSession(port);
     const version = await askVersion(s, 'sendinfo');
-    if (!/^(Avoidant|Duplicitous)\b/.test(version))
+    // u-avoidant-0015: Avoidant, or any firmware running feckless_console
+    // (its "CONSOLE feckless <n>" line), which has rb and sha256 too
+    const isAvoidant = /^(Avoidant|Duplicitous)\b/.test(version);
+    if (!isAvoidant && !s.fconsole)
       throw new Error('This is ' + version + ', not Avoidant: it cannot take files this way. Flash Avoidant in steps 1 and 2.');
+    if (install && !isAvoidant)
+      throw new Error(version + ' takes files, but cannot install a .bin; Avoidant can.');
     report.push(version);
 
     // 0029: an .elf is an app Avoidant can run, for its ABI
-    const elfs = files.filter(f => /\.elf$/i.test(f.name));
+    const elfs = isAvoidant ? files.filter(f => /\.elf$/i.test(f.name)) : [];
     if (elfs.length) {
       const runs = await launcherAbi(s, version);
       for (const f of elfs) {
@@ -1021,8 +1030,22 @@ async function askVersion(s, statusId) {
   for (const end = Date.now() + 20000; Date.now() < end && !s.lost; ) {
     if (statusId) say(statusId, 'Asking for its version...', 'muted');
     const from = s.lines.length;
-    const v = await s.ask('version', /^(Avoidant|Duplicitous|Launcher)\s+\S/, 1500);
-    if (v) return v;
+    const v = await s.ask('version', /^((Avoidant|Duplicitous|Launcher)\s+\S|CONSOLE feckless \d+$)/, 1500);
+    // Avoidant's title comes before its CONSOLE line, and is taken as it
+    // was; another firmware's title is the line before CONSOLE that is
+    // not a log line or Avoidant's ABI line (u-avoidant-0015)
+    if (v && /^CONSOLE/.test(v)) {
+      s.fconsole = true;
+      const got = s.lines.slice(from);
+      const at = got.indexOf(v);
+      const title = got.slice(0, at).reverse().find(l => l && l !== 'version' && !/^[EWIDV] \(\d+\)/.test(l) && !/^ABI feckless/.test(l));
+      return title || 'a Tab5 with feckless_console';
+    }
+    if (v) {
+      // an Avoidant from u-avoidant-0015 says CONSOLE too
+      s.fconsole = /^(Avoidant|Duplicitous)\b/.test(v);
+      return v;
+    }
     if (s.lines.slice(from).includes('OK') && ++damaged >= 2) throw new Error(PORT_SHARED);
   }
   if (s.lost) throw s.lost;
@@ -1041,7 +1064,7 @@ $('porttest').onclick = async () => {
     say('vols', 'Testing the port...', 'muted');
     s = await consoleSession(port);
     const version = await askVersion(s);
-    if (!/^(Avoidant|Duplicitous)\b/.test(version)) throw new Error(version + ' cannot take this test; Avoidant can.');
+    if (!/^(Avoidant|Duplicitous)\b/.test(version) && !s.fconsole) throw new Error(version + ' cannot take this test; Avoidant can.');
     const bad = await portIsOurs(s);
     if (bad) throw new Error(PORT_SHARED + ' (' + bad + ')');
     say('vols', 'The port is this page\'s alone: 8 of 8 answers came back whole.', 'ok');
@@ -1066,7 +1089,7 @@ $('volcheck').onclick = async () => {
     say('vols', 'Asking...', 'muted');
     s = await consoleSession(port);
     const version = await askVersion(s);
-    if (!/^(Avoidant|Duplicitous)\b/.test(version)) throw new Error(version + ' does not report its storage; Avoidant does.');
+    if (!/^(Avoidant|Duplicitous)\b/.test(version) && !s.fconsole) throw new Error(version + ' does not report its storage; Avoidant does.');
     if (!await s.ask('vols', /^(OK|ERR)\b/, 5000)) throw new Error('No answer to "vols".');
   } catch (e) {
     say('vols', e.message, 'bad');
