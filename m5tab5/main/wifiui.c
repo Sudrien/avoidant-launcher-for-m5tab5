@@ -34,6 +34,7 @@
 #include "wifistore.h"
 
 #include "clock.h"           /* 0053 */
+#include "i18n.h"            /* u-avoidant-0016 */
 #include "limport.h"
 #include "limport_core.h"    /* li_classify() */
 
@@ -135,7 +136,7 @@ static void message(const char *title, const char *body, uint16_t c)
     gfx_fill_rect(0, 0, W, H, C_BG);
     header(title, NULL);
     gfx_draw_para(PAD, HEAD_H + 40, body, SCALE, W - 2 * PAD, TEXT_H + 10, 20, c);
-    button(PAD, FOOT_Y, W - 2 * PAD, FOOT_BH, "OK", C_BTN);
+    button(PAD, FOOT_Y, W - 2 * PAD, FOOT_BH, _("OK"), C_BTN);
     show();
     int x, y;
     do wait_tap(&x, &y); while (!hit(x, y, 0, H - FOOT_H, W, FOOT_H));
@@ -230,14 +231,14 @@ static int scan_fn(void *arg)
  * strongest, as the driver sorts them -- and counts the hidden ones. */
 static bool rescan(void)
 {
-    if (!wifi_up() && !busy(start_fn, NULL, "Wi-Fi", "Starting the radio...", NULL, 0)) {
-        message("Wi-Fi", "The radio did not come up. The log says why.", C_BAD);
+    if (!wifi_up() && !busy(start_fn, NULL, same("Wi-Fi"), _("Starting the radio..."), NULL, 0)) {
+        message(same("Wi-Fi"), _("The radio did not come up. The log says why."), C_BAD);
         return false;
     }
-    int n = busy(scan_fn, NULL, "Wi-Fi", "Listening for networks...", "About four seconds.", -1);
+    int n = busy(scan_fn, NULL, same("Wi-Fi"), _("Listening for networks..."), _("About four seconds."), -1);
     if (n < 0) {
         s_seen_n = 0;
-        message("Wi-Fi", "The scan failed. The log says why.", C_BAD);
+        message(same("Wi-Fi"), _("The scan failed. The log says why."), C_BAD);
         return false;
     }
     int k = 0;
@@ -337,24 +338,26 @@ static int pick_network(void)
         const int pages = (n + rows - 1) / rows;
         if (page >= pages) page = pages - 1;
 
-        char sub[64];
-        snprintf(sub, sizeof sub, "%d heard, strongest first", s_seen_n);
+        char sub[128];
+        snprintf(sub, sizeof sub, _p("%d heard, strongest first", s_seen_n), s_seen_n);
         gfx_fill_rect(0, 0, W, H, C_BG);
-        header("Choose a network", sub);
+        header(_("Choose a network"), sub);
         for (int r = 0; r < rows; r++) {
             const int i = page * rows + r - 1;
             const int y = HEAD_H + r * ROW_H;
             if (i >= s_seen_n) break;
             const int ty = y + (ROW_H - TEXT_H) / 2;
             if (i < 0) {
-                text(PAD, ty, s_hidden_n ? "Other or hidden network (hidden nearby)"
-                                         : "Other or hidden network", W - 2 * PAD, C_DIR);
+                text(PAD, ty, s_hidden_n ? _("Other or hidden network (hidden nearby)")
+                                         : _("Other or hidden network"), W - 2 * PAD, C_DIR);
             } else {
                 const wifi_seen_t *s = &s_seen[i];
                 const bool open = s->auth == WIFI_AUTH_OPEN;
-                char meta[48];
-                snprintf(meta, sizeof meta, "%s%s %d", is_saved(s->ssid) ? "saved, " : "",
-                         open ? "open" : wifi_auth_name(s->auth), s->rssi);
+                /* u-avoidant-0016: "saved" and "open" translated; the
+                 * security's name (WPA2...) is the standard's */
+                char meta[96];
+                snprintf(meta, sizeof meta, "%s%s %d", is_saved(s->ssid) ? _("saved, ") : "",
+                         open ? _("open") : wifi_auth_name(s->auth), s->rssi);
                 const int mw = gfx_text_w(meta, SSCALE);
                 text(PAD, ty, s->ssid, W - 3 * PAD - mw, open ? C_DIM : C_TEXT);
                 gfx_draw_text(W - PAD - mw, y + (ROW_H - STEXT_H) / 2, meta, SSCALE, mw, C_DIM);
@@ -362,7 +365,7 @@ static int pick_network(void)
             gfx_fill_rect(0, y + ROW_H - 2, W, 2, C_RULE);
         }
         const int bw = (W - 5 * PAD) / 4;
-        const char *labels[4] = { "Back", "Prev", "Next", "Rescan" };
+        const char *labels[4] = { _("Back"), _("Prev"), _("Next"), _("Rescan") };
         const bool on[4] = { true, page > 0, page < pages - 1, true };
         for (int b = 0; b < 4; b++)
             button(PAD + b * (bw + PAD), FOOT_Y, bw, FOOT_BH, labels[b], on[b] ? C_BTN : C_RULE);
@@ -384,8 +387,8 @@ static int pick_network(void)
         if (i < 0) return PICK_OTHER;
         if (i >= s_seen_n) continue;
         if (s_seen[i].auth == WIFI_AUTH_OPEN) {
-            message("Open network", "Networks with no password are not kept: "
-                    "every app would join them without asking.", C_TEXT);
+            message(_("Open network"), _("Networks with no password are not kept: "
+                    "every app would join them without asking."), C_TEXT);
             continue;
         }
         return i;
@@ -451,7 +454,7 @@ static bool add_form(void)
     char pass[WIFISTORE_SECRET_MAX + 1] = "";
     bool reveal = false;
     int focus = F_PASS;
-    char note[160] = "";
+    char note[256] = "";        /* u-avoidant-0016: a translation's room */
     uint16_t note_c = C_DIM;
     kbd_t kb = { .x = 0, .y = KBD_Y, .w = W, .key_h = KEY_H, .scale = SCALE,
                  .key = C_BTN, .text = C_TEXT, .on = C_ON };
@@ -465,36 +468,37 @@ static bool add_form(void)
     for (;;) {
         const bool typed = pick == PICK_OTHER;
         if (!typed && focus == F_OTHER) focus = F_PASS;
-        char sub[64];
-        snprintf(sub, sizeof sub, "%d of %d saved; tried first",
+        char sub[128];
+        snprintf(sub, sizeof sub, _("%d of %d saved; tried first"),
                  wifistore_count(), WIFISTORE_MAX);
         gfx_fill_rect(0, 0, W, H, C_BG);
-        header("Add a network", sub);
+        header(_("Add a network"), sub);
 
-        text(PAD, LBL_NET_Y, "Network", W - 2 * PAD, C_TEXT);
+        text(PAD, LBL_NET_Y, _("Network"), W - 2 * PAD, C_TEXT);
         if (typed) {
-            dropdown(NET_Y, "Other or hidden network", true);
-            text(PAD, LBL_OTH_Y, "Network name", W - 2 * PAD, C_TEXT);
-            field(OTH_Y, W - 2 * PAD, other, false, focus == F_OTHER, "as the router spells it");
+            dropdown(NET_Y, _("Other or hidden network"), true);
+            text(PAD, LBL_OTH_Y, _("Network name"), W - 2 * PAD, C_TEXT);
+            field(OTH_Y, W - 2 * PAD, other, false, focus == F_OTHER, _("as the router spells it"));
         } else {
             const wifi_seen_t *s = &s_seen[pick];
-            char line[96];
+            char line[192];
             snprintf(line, sizeof line, "%s", s->ssid);
             dropdown(NET_Y, line, true);
-            snprintf(line, sizeof line, "%s, %d dBm, channel %u%s", wifi_auth_name(s->auth), s->rssi,
-                     (unsigned)s->channel, is_saved(s->ssid) ? " -- saved; this replaces it" : "");
+            snprintf(line, sizeof line, is_saved(s->ssid) ? _("%s, %d dBm, channel %u -- saved; this replaces it")
+                                                          : _("%s, %d dBm, channel %u"),
+                     wifi_auth_name(s->auth), s->rssi, (unsigned)s->channel);
             gfx_draw_text(PAD, LBL_OTH_Y + 10, line, SSCALE, W - 2 * PAD, C_DIM);
         }
 
-        text(PAD, LBL_PW_Y, "Password", W - 2 * PAD, C_TEXT);
+        text(PAD, LBL_PW_Y, _("Password"), W - 2 * PAD, C_TEXT);
         field(PW_Y, W - 3 * PAD - SHOW_W, pass, !reveal, focus == F_PASS, NULL);
-        button(W - PAD - SHOW_W, PW_Y, SHOW_W, BOX_H, reveal ? "Hide" : "Show", reveal ? C_ON : C_BTN);
+        button(W - PAD - SHOW_W, PW_Y, SHOW_W, BOX_H, reveal ? _("Hide") : _("Show"), reveal ? C_ON : C_BTN);
         if (note[0])
             gfx_draw_para(PAD, NOTE_Y, note, SSCALE, W - 2 * PAD, STEXT_H + 6, 3, note_c);
 
         kbd_draw(&kb);
-        button(W / 4, SPACE_Y, W / 2, SPACE_H, "space", C_BTN);
-        two_buttons("Cancel", C_BTN, "Join and save", C_GO);
+        button(W / 4, SPACE_Y, W / 2, SPACE_H, _("space"), C_BTN);
+        two_buttons(_("Cancel"), C_BTN, _("Join and save"), C_GO);
         show();
 
         int x, y;
@@ -535,42 +539,42 @@ static bool add_form(void)
         snprintf(j.ssid, sizeof j.ssid, "%s", typed ? other : s_seen[pick].ssid);
         note_c = C_BAD;
         if (!j.ssid[0]) {
-            snprintf(note, sizeof note, "Type the network's name.");
+            snprintf(note, sizeof note, "%s", _("Type the network's name."));
             focus = F_OTHER;
             continue;
         }
         if (!pass[0]) {
-            snprintf(note, sizeof note, "Networks with no password are not kept.");
+            snprintf(note, sizeof note, "%s", _("Networks with no password are not kept."));
             continue;
         }
         if (!li_classify(pass, &j.is_psk)) {
-            snprintf(note, sizeof note, "A password is 8 to 63 characters, or a key of exactly "
-                     "64 hex digits. This is %u.", (unsigned)strlen(pass));
+            snprintf(note, sizeof note, _("A password is 8 to 63 characters, or a key of exactly "
+                     "64 hex digits. This is %u."), (unsigned)strlen(pass));
             continue;
         }
         snprintf(j.pass, sizeof j.pass, "%s", pass);
         const wifi_seen_t *s = seen(j.ssid);
         j.wpa3 = s && (s->auth == WIFI_AUTH_WPA3_PSK || s->auth == WIFI_AUTH_WPA2_WPA3_PSK);
 
-        if (!wifi_up() && !busy(start_fn, NULL, "Wi-Fi", "Starting the radio...", NULL, 0)) {
-            snprintf(note, sizeof note, "The radio did not come up. The log says why.");
+        if (!wifi_up() && !busy(start_fn, NULL, same("Wi-Fi"), _("Starting the radio..."), NULL, 0)) {
+            snprintf(note, sizeof note, "%s", _("The radio did not come up. The log says why."));
             memset(&j, 0, sizeof j);
             continue;
         }
-        char line[64];
-        snprintf(line, sizeof line, "Joining %s...", j.ssid);
-        const esp_err_t err = (esp_err_t)busy(join_fn, &j, "Add a network", line,
-                                              "Up to half a minute.", ESP_ERR_NO_MEM);
+        char line[128];
+        snprintf(line, sizeof line, _("Joining %s..."), j.ssid);
+        const esp_err_t err = (esp_err_t)busy(join_fn, &j, _("Add a network"), line,
+                                              _("Up to half a minute."), ESP_ERR_NO_MEM);
         memset(&j.pass, 0, sizeof j.pass);
         if (err == ESP_OK) { ok = true; break; }
         if (err == ESP_ERR_NOT_FOUND)
-            snprintf(note, sizeof note, "%.32s was not heard. Is the name right, and is it in range?", j.ssid);
+            snprintf(note, sizeof note, _("%.32s was not heard. Is the name right, and is it in range?"), j.ssid);
         else if (err == ESP_ERR_WIFI_PASSWORD)
-            snprintf(note, sizeof note, "%.32s refused the password.", j.ssid);
+            snprintf(note, sizeof note, _("%.32s refused the password."), j.ssid);
         else if (err == ESP_ERR_TIMEOUT)
-            snprintf(note, sizeof note, "No answer from %.32s. Try again, nearer it.", j.ssid);
+            snprintf(note, sizeof note, _("No answer from %.32s. Try again, nearer it."), j.ssid);
         else
-            snprintf(note, sizeof note, "Not saved: %s.", esp_err_to_name(err));
+            snprintf(note, sizeof note, _("Not saved: %s."), esp_err_to_name(err));
         focus = F_PASS;
     }
 
@@ -578,9 +582,9 @@ static bool add_form(void)
     snprintf(name, sizeof name, "%s", pick == PICK_OTHER ? other : (pick >= 0 ? s_seen[pick].ssid : ""));
     memset(pass, 0, sizeof pass);
     if (!ok) return false;
-    char body[160];
-    snprintf(body, sizeof body, "Joined and saved %s. Apps that use the network list have it now.", name);
-    return ask("Saved", body, "Done", "Add another", C_GO);
+    char body[256];
+    snprintf(body, sizeof body, _("Joined and saved %s. Apps that use the network list have it now."), name);
+    return ask(_("Saved"), body, _("Done"), _("Add another"), C_GO);
 }
 
 /* ---- the saved list ------------------------------------------------------ */
@@ -589,38 +593,41 @@ static bool add_form(void)
 static void import_wifi(void)
 {
     gfx_fill_rect(0, 0, W, H, C_BG);
-    header("Wi-Fi networks", "from M5Launcher");
-    text_centred(H / 2 - TEXT_H, "Looking for the key...", C_TEXT);
-    text_centred(H / 2 + 20, "This takes a while.", C_DIM);
+    header(_("Wi-Fi networks"), _("from M5Launcher"));
+    text_centred(H / 2 - TEXT_H, _("Looking for the key..."), C_TEXT);
+    text_centred(H / 2 + 20, _("This takes a while."), C_DIM);
     show();
 
     int imported, skipped;
     const limport_result_t r = limport_run(&imported, &skipped);
-    char body[200];
+    char body[400];             /* u-avoidant-0016: a translation's room */
     uint16_t c = C_BAD;
     switch (r) {
     case LIMPORT_DONE:
-        snprintf(body, sizeof body, "Saved %d network%s%s. Apps that use the network list have them now.",
-                 imported, imported == 1 ? "" : "s",
-                 skipped ? " (the rest were open, damaged or already unusable)" : "");
+        /* two sentences, each whole: the second only when some were left */
+        snprintf(body, sizeof body,
+                 skipped ? _p("Saved %d networks. The rest were open, damaged or already unusable. "
+                              "Apps that use the network list have them now.", imported)
+                         : _p("Saved %d networks. Apps that use the network list have them now.", imported),
+                 imported);
         c = C_TEXT;
         break;
     case LIMPORT_NO_CONFIG:
-        snprintf(body, sizeof body, "No config.conf with a Wi-Fi list on the card or the drive.");
+        snprintf(body, sizeof body, "%s", _("No config.conf with a Wi-Fi list on the card or the drive."));
         break;
     case LIMPORT_NO_NETWORKS:
-        snprintf(body, sizeof body, "config.conf has no secured networks to import.");
+        snprintf(body, sizeof body, "%s", _("config.conf has no secured networks to import."));
         break;
     case LIMPORT_NO_KEY:
-        snprintf(body, sizeof body,
-                 "Found the networks but not their key. Put the M5Launcher .bin it came from "
-                 "on the card or the drive, in the top folder or one folder down.");
+        snprintf(body, sizeof body, "%s",
+                 _("Found the networks but not their key. Put the M5Launcher .bin it came from "
+                   "on the card or the drive, in the top folder or one folder down."));
         break;
     default:
-        snprintf(body, sizeof body, "Out of memory.");
+        snprintf(body, sizeof body, "%s", _("Out of memory."));
         break;
     }
-    message("Wi-Fi networks", body, c);
+    message(_("Wi-Fi networks"), body, c);
 }
 
 #define SROW_H      84
@@ -636,10 +643,10 @@ void wifiui_page(void)
     const int imp_y = add_y + add_h + 20;
     for (;;) {
         const int n = wifistore_count();
-        char sub[64];
-        snprintf(sub, sizeof sub, "%d of %d saved, for every app", n, WIFISTORE_MAX);
+        char sub[128];
+        snprintf(sub, sizeof sub, _("%d of %d saved, for every app"), n, WIFISTORE_MAX);
         gfx_fill_rect(0, 0, W, H, C_BG);
-        header("Wi-Fi networks", sub);
+        header(_("Wi-Fi networks"), sub);
 
         char joined[WIFISTORE_SSID_MAX + 1] = "";
         wifi_sta_ssid(joined, sizeof joined);
@@ -647,31 +654,31 @@ void wifiui_page(void)
             wifistore_cred_t c;
             if (!wifistore_get(i, &c)) break;
             const int y = LIST_Y + i * SROW_H;
-            const char *kind = c.is_psk ? "key" : "passphrase";
-            const char *state = !strcmp(c.ssid, joined) ? "joined, " : "";
-            char meta[32];
+            const char *kind = c.is_psk ? _("key") : _("passphrase");
+            const char *state = !strcmp(c.ssid, joined) ? _("joined, ") : "";
+            char meta[96];
             snprintf(meta, sizeof meta, "%s%s", state, kind);
             const int mw = gfx_text_w(meta, SSCALE);
             text(PAD, y + (SROW_H - TEXT_H) / 2, c.ssid, W - 4 * PAD - FORGET_W - mw, C_TEXT);
             gfx_draw_text(W - 2 * PAD - FORGET_W - mw, y + (SROW_H - STEXT_H) / 2, meta, SSCALE, mw, C_DIM);
-            button(W - PAD - FORGET_W, y + 8, FORGET_W, SROW_H - 16, "Forget", C_BTN);
+            button(W - PAD - FORGET_W, y + 8, FORGET_W, SROW_H - 16, _("Forget"), C_BTN);
             gfx_fill_rect(0, y + SROW_H - 2, W, 2, C_RULE);
             memset(c.secret, 0, sizeof c.secret);
         }
         if (!n)
-            text(PAD, LIST_Y + 20, "None yet.", W - 2 * PAD, C_DIM);
+            text(PAD, LIST_Y + 20, _("None yet."), W - 2 * PAD, C_DIM);
 
-        button(PAD, add_y, W - 2 * PAD, add_h, "Add a network", C_GO);
-        button(PAD, imp_y, W - 2 * PAD, add_h, "Import from M5Launcher", C_BTN);
+        button(PAD, add_y, W - 2 * PAD, add_h, _("Add a network"), C_GO);
+        button(PAD, imp_y, W - 2 * PAD, add_h, _("Import from M5Launcher"), C_BTN);
         int ny = imp_y + add_h + 16;
         if (n >= WIFISTORE_MAX) {
-            gfx_draw_text(PAD, ny, "The list is full: adding one drops the oldest.",
+            gfx_draw_text(PAD, ny, _("The list is full: adding one drops the oldest."),
                           SSCALE, W - 2 * PAD, C_DIM);
             ny += STEXT_H + 10;
         }
-        gfx_draw_text(PAD, ny, "Import: config.conf and its M5Launcher .bin.",
+        gfx_draw_text(PAD, ny, _("Import: config.conf and its M5Launcher .bin."),
                       SSCALE, W - 2 * PAD, C_DIM);
-        button(PAD, FOOT_Y, W - 2 * PAD, FOOT_BH, "Back", C_BTN);
+        button(PAD, FOOT_Y, W - 2 * PAD, FOOT_BH, _("Back"), C_BTN);
         show();
 
         int x, y;
@@ -684,9 +691,9 @@ void wifiui_page(void)
             wifistore_cred_t c;
             if (!wifistore_get(i, &c)) break;
             memset(c.secret, 0, sizeof c.secret);
-            char body[120];
-            snprintf(body, sizeof body, "Forget %s? Avoidant and its apps stop joining it.", c.ssid);
-            if (ask("Forget", body, "Keep", "Forget", C_BAD)) {
+            char body[256];
+            snprintf(body, sizeof body, _("Forget %s? Avoidant and its apps stop joining it."), c.ssid);
+            if (ask(_("Forget"), body, _("Keep"), _("Forget"), C_BAD)) {
                 wifistore_forget(c.ssid);
                 ESP_LOGI(TAG, "forgot %.32s", c.ssid);
             }
@@ -695,6 +702,6 @@ void wifiui_page(void)
     }
     /* as it was: an app that wants the radio asks for it */
     if (!was_up && wifi_up())
-        busy(stop_fn, NULL, "Wi-Fi", "Stopping the radio...", NULL, 0);
+        busy(stop_fn, NULL, same("Wi-Fi"), _("Stopping the radio..."), NULL, 0);
     s_seen_n = -1;
 }

@@ -50,6 +50,10 @@ gets one; any other end comes back to the menu.
 
 The gear at the top right of the menu opens them:
 
+- **Language** -- English, 简体中文, 日本語, Español, Português, Français
+  or Italiano, Defeatist's seven; a tap moves to the next, and it is
+  kept. Its own line is never translated: the button names the language
+  in itself, and the note under it the next one.
 - **Console log level** -- what reaches the USB-C port, Avoidant's and a
   running app's; WARN until set. A transfer silences it regardless.
 - **Wi-Fi networks** -- add from a scan with the on-screen keyboard,

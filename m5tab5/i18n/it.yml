@@ -1,0 +1,288 @@
+# it -- the screen's text. Edit the values; the keys are the
+# English in the source and are rewritten by ./tools/i18n.py extract.
+# ~ means not translated: the board shows the key. Then run
+# ./tools/i18n.py compile and commit main/i18n_tab.c with this file.
+# Format: tools/i18n.py's docstring.
+
+it:
+  singular:
+    # wifiui.c
+    "%.32s refused the password.": "%.32s ha rifiutato la password."
+    # wifiui.c
+    "%.32s was not heard. Is the name right, and is it in range?": "%.32s non si sente. Il nome è giusto, ed è nel raggio?"
+    # wifiui.c
+    "%d of %d saved, for every app": "%d di %d salvate, per tutte le app"
+    # wifiui.c
+    "%d of %d saved; tried first": "%d di %d salvate; provate per prime"
+    # wifiui.c
+    "%s, %d dBm, channel %u": "%s, %d dBm, canale %u"
+    # wifiui.c
+    "%s, %d dBm, channel %u -- saved; this replaces it": "%s, %d dBm, canale %u -- salvata; questo la sostituisce"
+    # main.c
+    "%s: none allowed": "%s: nessuno consentito"
+    # main.c
+    "%u imports (%u ungrouped)": "%u import (%u senza gruppo)"
+    # wifiui.c
+    "A password is 8 to 63 characters, or a key of exactly 64 hex digits. This is %u.": "Una password ha da 8 a 63 caratteri, o è una chiave di esattamente 64 cifre esadecimali. Questa ne ha %u."
+    # wifiui.c
+    "About four seconds.": "Circa quattro secondi."
+    # wifiui.c
+    "Add a network": "Aggiungi rete"
+    # wifiui.c
+    "Add another": "Un'altra"
+    # main.c
+    "Add from a scan, forget, or import from M5Launcher.": "Aggiungi da una scansione, dimentica o importa da M5Launcher."
+    # main.c, wifiui.c
+    "Back": "Torna"
+    # main.c
+    "Boot app2: %s": "Avvia app2: %s"
+    # main.c
+    "Booting": "Avvio"
+    # main.c
+    "Booting...": "Avvio..."
+    # main.c, wifiui.c
+    "Cancel": "Annulla"
+    # wifiui.c
+    "Choose a network": "Scegli una rete"
+    # main.c
+    "Console log level": "Livello di log della console"
+    # elfperm.c
+    "Deletes or renames files": "Elimina o rinomina file"
+    # wifiui.c
+    "Done": "Fatto"
+    # main.c
+    "File types it names:": "Tipi di file che nomina:"
+    # wifiui.c
+    "Forget": "Elimina"
+    # wifiui.c
+    "Forget %s? Avoidant and its apps stop joining it.": "Dimenticare %s? Avoidant e le sue app smetteranno di collegarsi."
+    # wifiui.c
+    "Found the networks but not their key. Put the M5Launcher .bin it came from on the card or the drive, in the top folder or one folder down.": "Trovate le reti ma non la chiave. Metti il .bin di M5Launcher da cui vengono sulla scheda o sull'unità, nella cartella principale o una sotto."
+    # main.c
+    "From the computer on USB-C": "Dal computer su USB-C"
+    # wifiui.c
+    "Hide": "Celare"
+    # wifiui.c
+    "Import from M5Launcher": "Importa da M5Launcher"
+    # wifiui.c
+    "Import: config.conf and its M5Launcher .bin.": "Importa: config.conf e il suo .bin di M5Launcher."
+    # main.c
+    "In a box, kept from the rest.": "In una scatola, isolata dal resto."
+    # main.c
+    "In a box. It uses:": "In una scatola. Usa:"
+    # main.c
+    "Install": "Installa"
+    # main.c
+    "Install to app2?": "Installare in app2?"
+    # main.c
+    "Installed, but could not boot it: %s": "Installato, ma non si avvia: %s"
+    # main.c
+    "Installing": "Installazione"
+    # main.c
+    "It replaces what app2 holds.": "Sostituisce ciò che c'è in app2."
+    # main.c
+    "It would not load (%d). The log names the symbol it lacked.": "Non si carica (%d). Il log indica il simbolo mancante."
+    # main.c
+    "It would not load in a box (%s). The log names what it lacked.": "Non si carica in una scatola (%s). Il log dice cosa mancava."
+    # main.c
+    "Its writes have no folder limit": "Le sue scritture non hanno limiti di cartella"
+    # wifiui.c
+    "Join and save": "Collegati e salva"
+    # wifiui.c
+    "Joined and saved %s. Apps that use the network list have it now.": "Collegato e salvato %s. Le app che usano l'elenco reti ora la hanno."
+    # wifiui.c
+    "Joining %s...": "Collegamento a %s..."
+    # wifiui.c
+    "Keep": "Tieni"
+    # main.c
+    "Libraries": "Librerie"
+    # wifiui.c
+    "Listening for networks...": "Cerco reti..."
+    # main.c
+    "Loading": "Caricamento"
+    # wifiui.c
+    "Looking for the key...": "Cerco la chiave..."
+    # main.c
+    "More": "Altro"
+    # main.c
+    "Names no path on a volume": "Non nomina percorsi di un volume"
+    # wifiui.c
+    "Network": "Rete"
+    # wifiui.c
+    "Network name": "Nome della rete"
+    # elfperm.c
+    "Network: Wi-Fi, sockets": "Rete: Wi-Fi, socket"
+    # wifiui.c
+    "Networks with no password are not kept.": "Le reti senza password non vengono salvate."
+    # wifiui.c
+    "Networks with no password are not kept: every app would join them without asking.": "Le reti senza password non vengono salvate: ogni app si collegherebbe senza chiedere."
+    # main.c, wifiui.c
+    "Next": "Succ."
+    # wifiui.c
+    "No answer from %.32s. Try again, nearer it.": "Nessuna risposta da %.32s. Riprova più vicino."
+    # wifiui.c
+    "No config.conf with a Wi-Fi list on the card or the drive.": "Nessun config.conf con elenco Wi-Fi sulla scheda o sull'unità."
+    # main.c
+    "No folders or apps here.": "Nessuna cartella o app qui."
+    # main.c
+    "No microSD card or USB drive.": "Nessuna scheda microSD o unità USB."
+    # main.c
+    "No network: the box has none": "Niente rete: la scatola non ne ha"
+    # main.c
+    "No room for a box: %u KB of PSRAM in one block.": "Non c'è spazio per una scatola: %u KB di PSRAM in un blocco."
+    # wifiui.c
+    "None yet.": "Ancora nessuna."
+    # main.c
+    "Not booted": "Non avviato"
+    # main.c
+    "Not installed": "Non installato"
+    # main.c
+    "Not read": "Non letto"
+    # main.c
+    "Not run": "Non eseguito"
+    # wifiui.c
+    "Not saved: %s.": "Non salvata: %s."
+    # main.c, wifiui.c
+    "OK": "OK"
+    # main.c
+    "Off during a transfer, whatever this says.": "Spento durante un trasferimento, qualunque cosa dica qui."
+    # main.c
+    "On the USB-C port, Avoidant's and a running app's.": "Sulla porta USB-C, quello di Avoidant e dell'app in esecuzione."
+    # wifiui.c
+    "Open network": "Rete aperta"
+    # wifiui.c
+    "Other or hidden network": "Altra rete o nascosta"
+    # wifiui.c
+    "Other or hidden network (hidden nearby)": "Altra rete o nascosta (nascoste vicino)"
+    # wifiui.c
+    "Out of memory.": "Memoria esaurita."
+    # wifiui.c
+    "Password": "Password"
+    # main.c
+    "Paths it names:": "Percorsi che nomina:"
+    # elfperm.c
+    "Pins: UART, I2C, GPIO": "Pin: UART, I2C, GPIO"
+    # elfperm.c
+    "Plays sound": "Riproduce suoni"
+    # main.c
+    "Power off": "Spegni"
+    # main.c, wifiui.c
+    "Prev": "Prec."
+    # main.c
+    "Reading": "Lettura"
+    # elfperm.c
+    "Reads files and folders": "Legge file e cartelle"
+    # elfperm.c
+    "Reads settings": "Legge impostazioni"
+    # elfperm.c
+    "Reads the battery": "Legge la batteria"
+    # elfperm.c
+    "Records from a microphone": "Registra da un microfono"
+    # main.c, wifiui.c
+    "Rescan": "Rileggi"
+    # elfperm.c
+    "Restarts the board": "Riavvia la scheda"
+    # main.c
+    "Run": "Esegui"
+    # main.c
+    "Run?": "Eseguire?"
+    # main.c
+    "Runs now, from the card. app2 is kept.": "Si avvia ora, dalla scheda. app2 resta."
+    # wifiui.c
+    "Saved": "Salvata"
+    # elfperm.c
+    "Saves settings": "Salva impostazioni"
+    # elfperm.c
+    "Sets the clock": "Imposta l'orologio"
+    # main.c
+    "Settings": "Impostazioni"
+    # wifiui.c
+    "Show": "Mostra"
+    # wifiui.c
+    "Starting the radio...": "Avvio la radio..."
+    # wifiui.c
+    "Stopping the radio...": "Spengo la radio..."
+    # wifiui.c
+    "The list is full: adding one drops the oldest.": "L'elenco è pieno: aggiungerne una toglie la più vecchia."
+    # wifiui.c
+    "The radio did not come up. The log says why.": "La radio non si è avviata. Il log dice perché."
+    # wifiui.c
+    "The scan failed. The log says why.": "La scansione non è riuscita. Il log dice perché."
+    # main.c
+    "The screen and touch, no more": "Lo schermo e il tocco, niente altro"
+    # wifiui.c
+    "This takes a while.": "Ci vuole un po'."
+    # main.c
+    "Touch the screen for the menu": "Tocca lo schermo per il menu"
+    # main.c
+    "Trusted: it can reach anything.": "Fidata: può raggiungere tutto."
+    # main.c
+    "Trusted: the whole board.": "Fidata: tutta la scheda."
+    # wifiui.c
+    "Type the network's name.": "Scrivi il nome della rete."
+    # elfperm.c
+    "USB host: port power, audio": "Host USB: alimentazione porta, audio"
+    # main.c
+    "Up": "Su"
+    # wifiui.c
+    "Up to half a minute.": "Fino a mezzo minuto."
+    # main.c
+    "Uses": "Usa"
+    # elfperm.c
+    "Uses the camera": "Usa la fotocamera"
+    # main.c
+    "What it names:": "Cosa nomina:"
+    # main.c, wifiui.c
+    "Wi-Fi networks": "Reti Wi-Fi"
+    # elfperm.c
+    "Writes files, makes folders": "Scrive file, crea cartelle"
+    # main.c
+    "and %d more": "e altri %d"
+    # main.c
+    "and %u more": "e altri %u"
+    # main.c
+    "app2 could not be marked to boot.": "Impossibile impostare app2 per l'avvio."
+    # wifiui.c
+    "as the router spells it": "come la scrive il router"
+    # main.c
+    "box %s": "scatola %s"
+    # wifiui.c
+    "config.conf has no secured networks to import.": "config.conf non ha reti protette da importare."
+    # wifiui.c
+    "from M5Launcher": "da M5Launcher"
+    # main.c
+    "in %d": "tra %d"
+    # wifiui.c
+    "joined, ": "collegata, "
+    # wifiui.c
+    "key": "chiave"
+    # main.c
+    "microSD and USB": "microSD e USB"
+    # wifiui.c
+    "open": "aperta"
+    # wifiui.c
+    "passphrase": "passphrase"
+    # wifiui.c
+    "saved, ": "salvata, "
+    # wifiui.c
+    "space": "spazio"
+    # main.c
+    "trusted %s": "fidata %s"
+    # main.c
+    "waiting for the sender...": "in attesa del mittente..."
+  plural:
+    "%d .bin files here are not ESP32-P4 apps":
+      one: "%d file .bin qui non è un'app ESP32-P4"
+      other: "%d file .bin qui non sono app ESP32-P4"
+    "%d heard, strongest first":
+      one: "%d sentita, la più forte prima"
+      other: "%d sentite, le più forti prima"
+    "Networks (%d saved)":
+      one: "Reti (%d salvata)"
+      other: "Reti (%d salvate)"
+    "Saved %d networks. Apps that use the network list have them now.":
+      one: "Salvata %d rete. Le app che usano l'elenco reti ora la hanno."
+      other: "Salvate %d reti. Le app che usano l'elenco reti ora le hanno."
+    "Saved %d networks. The rest were open, damaged or already unusable. Apps that use the network list have them now.":
+      one: "Salvata %d rete. Le altre erano aperte, danneggiate o già inutilizzabili. Le app che usano l'elenco ora la hanno."
+      other: "Salvate %d reti. Le altre erano aperte, danneggiate o già inutilizzabili. Le app che usano l'elenco ora le hanno."

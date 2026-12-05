@@ -10,6 +10,7 @@ idf_component_register(
          "elfsym.c"     # u-avoidant-0001
          "boxns.c"      # u-avoidant-0004
          "elfperm.c"    # u-avoidant-0009, listed by u-avoidant-0010
+         "i18n.c" "i18n_tab.c"   # u-avoidant-0016: the screen's languages (tools/i18n.py)
     INCLUDE_DIRS "."
     REQUIRES app_update esp_app_format spi_flash esp_partition bootloader_support nvs_flash
              fatfs sdmmc esp_driver_sdmmc esp_driver_usb_serial_jtag vfs

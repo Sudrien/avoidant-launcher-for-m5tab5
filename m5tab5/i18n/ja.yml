@@ -1,0 +1,283 @@
+# ja -- the screen's text. Edit the values; the keys are the
+# English in the source and are rewritten by ./tools/i18n.py extract.
+# ~ means not translated: the board shows the key. Then run
+# ./tools/i18n.py compile and commit main/i18n_tab.c with this file.
+# Format: tools/i18n.py's docstring.
+
+ja:
+  singular:
+    # wifiui.c
+    "%.32s refused the password.": "%.32s がパスワードを拒否しました。"
+    # wifiui.c
+    "%.32s was not heard. Is the name right, and is it in range?": "%.32s が聞こえません。名前は正しく、範囲内ですか？"
+    # wifiui.c
+    "%d of %d saved, for every app": "%d / %d 件保存、全アプリ共通"
+    # wifiui.c
+    "%d of %d saved; tried first": "%d / %d 件保存、先に試行"
+    # wifiui.c
+    "%s, %d dBm, channel %u": "%s、%d dBm、チャンネル %u"
+    # wifiui.c
+    "%s, %d dBm, channel %u -- saved; this replaces it": "%s、%d dBm、チャンネル %u -- 保存済み、上書きします"
+    # main.c
+    "%s: none allowed": "%s: 許可なし"
+    # main.c
+    "%u imports (%u ungrouped)": "インポート %u（未分類 %u）"
+    # wifiui.c
+    "A password is 8 to 63 characters, or a key of exactly 64 hex digits. This is %u.": "パスワードは8〜63文字、またはちょうど64桁の16進キー。これは %u。"
+    # wifiui.c
+    "About four seconds.": "約4秒。"
+    # wifiui.c
+    "Add a network": "ネットワーク追加"
+    # wifiui.c
+    "Add another": "もう一つ追加"
+    # main.c
+    "Add from a scan, forget, or import from M5Launcher.": "スキャンから追加、削除、M5Launcher から取込。"
+    # main.c, wifiui.c
+    "Back": "戻る"
+    # main.c
+    "Boot app2: %s": "app2 を起動: %s"
+    # main.c
+    "Booting": "起動します"
+    # main.c
+    "Booting...": "起動中..."
+    # main.c, wifiui.c
+    "Cancel": "キャンセル"
+    # wifiui.c
+    "Choose a network": "ネットワークを選択"
+    # main.c
+    "Console log level": "コンソールのログレベル"
+    # elfperm.c
+    "Deletes or renames files": "ファイルを削除・改名"
+    # wifiui.c
+    "Done": "完了"
+    # main.c
+    "File types it names:": "名指しするファイル形式:"
+    # wifiui.c
+    "Forget": "削除"
+    # wifiui.c
+    "Forget %s? Avoidant and its apps stop joining it.": "%s を削除しますか？Avoidant とアプリは接続しなくなります。"
+    # wifiui.c
+    "Found the networks but not their key. Put the M5Launcher .bin it came from on the card or the drive, in the top folder or one folder down.": "ネットワークはあるがキーがありません。元の M5Launcher .bin をカードかドライブの最上位か一つ下のフォルダに置いてください。"
+    # main.c
+    "From the computer on USB-C": "USB-C のパソコンから"
+    # wifiui.c
+    "Hide": "隠す"
+    # wifiui.c
+    "Import from M5Launcher": "M5Launcher から取込"
+    # wifiui.c
+    "Import: config.conf and its M5Launcher .bin.": "取込: config.conf とその M5Launcher .bin。"
+    # main.c
+    "In a box, kept from the rest.": "ボックス内、他から隔離。"
+    # main.c
+    "In a box. It uses:": "ボックス内。使うもの:"
+    # main.c
+    "Install": "インストール"
+    # main.c
+    "Install to app2?": "app2 にインストールしますか？"
+    # main.c
+    "Installed, but could not boot it: %s": "インストールしたが起動できません: %s"
+    # main.c
+    "Installing": "インストール中"
+    # main.c
+    "It replaces what app2 holds.": "app2 の中身を上書きします。"
+    # main.c
+    "It would not load (%d). The log names the symbol it lacked.": "読み込めません（%d）。足りないシンボルはログに。"
+    # main.c
+    "It would not load in a box (%s). The log names what it lacked.": "ボックスで読み込めません（%s）。足りないものはログに。"
+    # main.c
+    "Its writes have no folder limit": "書き込みはフォルダ制限なし"
+    # wifiui.c
+    "Join and save": "接続して保存"
+    # wifiui.c
+    "Joined and saved %s. Apps that use the network list have it now.": "%s に接続し保存しました。ネットワークリストを使うアプリで使えます。"
+    # wifiui.c
+    "Joining %s...": "%s に接続中..."
+    # wifiui.c
+    "Keep": "残す"
+    # main.c
+    "Libraries": "ライブラリ"
+    # wifiui.c
+    "Listening for networks...": "ネットワークを探しています..."
+    # main.c
+    "Loading": "読み込み中"
+    # wifiui.c
+    "Looking for the key...": "キーを探しています..."
+    # main.c
+    "More": "次へ"
+    # main.c
+    "Names no path on a volume": "ボリュームのパスなし"
+    # wifiui.c
+    "Network": "ネットワーク"
+    # wifiui.c
+    "Network name": "ネットワーク名"
+    # elfperm.c
+    "Network: Wi-Fi, sockets": "ネットワーク: Wi-Fi、ソケット"
+    # wifiui.c
+    "Networks with no password are not kept.": "パスワードのないネットワークは保存しません。"
+    # wifiui.c
+    "Networks with no password are not kept: every app would join them without asking.": "パスワードのないネットワークは保存しません: どのアプリも無断で接続するため。"
+    # main.c, wifiui.c
+    "Next": "次へ"
+    # wifiui.c
+    "No answer from %.32s. Try again, nearer it.": "%.32s から応答なし。近づいて再試行を。"
+    # wifiui.c
+    "No config.conf with a Wi-Fi list on the card or the drive.": "カードにもドライブにも Wi-Fi リスト入りの config.conf がありません。"
+    # main.c
+    "No folders or apps here.": "フォルダもアプリもありません。"
+    # main.c
+    "No microSD card or USB drive.": "microSD カードも USB ドライブもありません。"
+    # main.c
+    "No network: the box has none": "ネットワークなし: ボックスにはない"
+    # main.c
+    "No room for a box: %u KB of PSRAM in one block.": "ボックスの空きなし: 連続した PSRAM は %u KB。"
+    # wifiui.c
+    "None yet.": "まだありません。"
+    # main.c
+    "Not booted": "起動できません"
+    # main.c
+    "Not installed": "インストールできません"
+    # main.c
+    "Not read": "読めません"
+    # main.c
+    "Not run": "実行できません"
+    # wifiui.c
+    "Not saved: %s.": "保存できません: %s。"
+    # main.c, wifiui.c
+    "OK": "OK"
+    # main.c
+    "Off during a transfer, whatever this says.": "転送中はこの設定によらずオフ。"
+    # main.c
+    "On the USB-C port, Avoidant's and a running app's.": "USB-C ポートに、Avoidant と実行中アプリのもの。"
+    # wifiui.c
+    "Open network": "オープンネットワーク"
+    # wifiui.c
+    "Other or hidden network": "その他・非公開ネットワーク"
+    # wifiui.c
+    "Other or hidden network (hidden nearby)": "その他・非公開ネットワーク（近くに非公開あり）"
+    # wifiui.c
+    "Out of memory.": "メモリ不足。"
+    # wifiui.c
+    "Password": "パスワード"
+    # main.c
+    "Paths it names:": "名指しするパス:"
+    # elfperm.c
+    "Pins: UART, I2C, GPIO": "ピン: UART、I2C、GPIO"
+    # elfperm.c
+    "Plays sound": "音を鳴らす"
+    # main.c
+    "Power off": "電源オフ"
+    # main.c, wifiui.c
+    "Prev": "前へ"
+    # main.c
+    "Reading": "読み込み中"
+    # elfperm.c
+    "Reads files and folders": "ファイルとフォルダを読む"
+    # elfperm.c
+    "Reads settings": "設定を読む"
+    # elfperm.c
+    "Reads the battery": "電池を読む"
+    # elfperm.c
+    "Records from a microphone": "マイクで録音"
+    # main.c, wifiui.c
+    "Rescan": "再読込"
+    # elfperm.c
+    "Restarts the board": "ボードを再起動"
+    # main.c
+    "Run": "実行"
+    # main.c
+    "Run?": "実行しますか？"
+    # main.c
+    "Runs now, from the card. app2 is kept.": "カードから今すぐ実行。app2 はそのまま。"
+    # wifiui.c
+    "Saved": "保存しました"
+    # elfperm.c
+    "Saves settings": "設定を保存"
+    # elfperm.c
+    "Sets the clock": "時計を合わせる"
+    # main.c
+    "Settings": "設定"
+    # wifiui.c
+    "Show": "表示"
+    # wifiui.c
+    "Starting the radio...": "無線を起動中..."
+    # wifiui.c
+    "Stopping the radio...": "無線を停止中..."
+    # wifiui.c
+    "The list is full: adding one drops the oldest.": "リストは満杯: 追加すると一番古いものが消えます。"
+    # wifiui.c
+    "The radio did not come up. The log says why.": "無線が起動しません。理由はログに。"
+    # wifiui.c
+    "The scan failed. The log says why.": "スキャン失敗。理由はログに。"
+    # main.c
+    "The screen and touch, no more": "画面とタッチのみ"
+    # wifiui.c
+    "This takes a while.": "しばらくかかります。"
+    # main.c
+    "Touch the screen for the menu": "画面に触れるとメニュー"
+    # main.c
+    "Trusted: it can reach anything.": "信頼: 何にでも触れられる。"
+    # main.c
+    "Trusted: the whole board.": "信頼: ボード全体。"
+    # wifiui.c
+    "Type the network's name.": "ネットワーク名を入力してください。"
+    # elfperm.c
+    "USB host: port power, audio": "USB ホスト: ポート電源、音声"
+    # main.c
+    "Up": "上へ"
+    # wifiui.c
+    "Up to half a minute.": "最大30秒。"
+    # main.c
+    "Uses": "使うもの"
+    # elfperm.c
+    "Uses the camera": "カメラを使う"
+    # main.c
+    "What it names:": "名指しするもの:"
+    # main.c, wifiui.c
+    "Wi-Fi networks": "Wi-Fi ネットワーク"
+    # elfperm.c
+    "Writes files, makes folders": "ファイルを書く、フォルダを作る"
+    # main.c
+    "and %d more": "他 %d 件"
+    # main.c
+    "and %u more": "他 %u 件"
+    # main.c
+    "app2 could not be marked to boot.": "app2 を起動先に設定できません。"
+    # wifiui.c
+    "as the router spells it": "ルーターの表記どおり"
+    # main.c
+    "box %s": "ボックス %s"
+    # wifiui.c
+    "config.conf has no secured networks to import.": "config.conf に取り込める暗号化ネットワークがありません。"
+    # wifiui.c
+    "from M5Launcher": "M5Launcher から"
+    # main.c
+    "in %d": "%d 秒後"
+    # wifiui.c
+    "joined, ": "接続中、"
+    # wifiui.c
+    "key": "キー"
+    # main.c
+    "microSD and USB": "microSD と USB"
+    # wifiui.c
+    "open": "オープン"
+    # wifiui.c
+    "passphrase": "パスフレーズ"
+    # wifiui.c
+    "saved, ": "保存済み、"
+    # wifiui.c
+    "space": "スペース"
+    # main.c
+    "trusted %s": "信頼 %s"
+    # main.c
+    "waiting for the sender...": "送信側を待っています..."
+  plural:
+    "%d .bin files here are not ESP32-P4 apps":
+      other: "ESP32-P4 アプリでない .bin が %d 件"
+    "%d heard, strongest first":
+      other: "%d 件、強い順"
+    "Networks (%d saved)":
+      other: "ネットワーク（%d 件保存）"
+    "Saved %d networks. Apps that use the network list have them now.":
+      other: "%d 件保存しました。ネットワークリストを使うアプリで使えます。"
+    "Saved %d networks. The rest were open, damaged or already unusable. Apps that use the network list have them now.":
+      other: "%d 件保存。残りはオープン、破損、または使用不可。リストを使うアプリで使えます。"

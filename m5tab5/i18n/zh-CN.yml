@@ -1,0 +1,283 @@
+# zh-CN -- the screen's text. Edit the values; the keys are the
+# English in the source and are rewritten by ./tools/i18n.py extract.
+# ~ means not translated: the board shows the key. Then run
+# ./tools/i18n.py compile and commit main/i18n_tab.c with this file.
+# Format: tools/i18n.py's docstring.
+
+zh-CN:
+  singular:
+    # wifiui.c
+    "%.32s refused the password.": "%.32s 拒绝了密码。"
+    # wifiui.c
+    "%.32s was not heard. Is the name right, and is it in range?": "没有收到 %.32s。名称对吗？在范围内吗？"
+    # wifiui.c
+    "%d of %d saved, for every app": "已保存 %d / %d，供所有应用使用"
+    # wifiui.c
+    "%d of %d saved; tried first": "已保存 %d / %d；优先尝试"
+    # wifiui.c
+    "%s, %d dBm, channel %u": "%s，%d dBm，信道 %u"
+    # wifiui.c
+    "%s, %d dBm, channel %u -- saved; this replaces it": "%s，%d dBm，信道 %u -- 已保存；将被替换"
+    # main.c
+    "%s: none allowed": "%s：不允许"
+    # main.c
+    "%u imports (%u ungrouped)": "%u 个导入（%u 个未分组）"
+    # wifiui.c
+    "A password is 8 to 63 characters, or a key of exactly 64 hex digits. This is %u.": "密码为 8 到 63 个字符，或正好 64 位十六进制密钥。这是 %u 个。"
+    # wifiui.c
+    "About four seconds.": "大约四秒。"
+    # wifiui.c
+    "Add a network": "添加网络"
+    # wifiui.c
+    "Add another": "再添加一个"
+    # main.c
+    "Add from a scan, forget, or import from M5Launcher.": "从扫描添加、删除，或从 M5Launcher 导入。"
+    # main.c, wifiui.c
+    "Back": "返回"
+    # main.c
+    "Boot app2: %s": "启动 app2：%s"
+    # main.c
+    "Booting": "准备启动"
+    # main.c
+    "Booting...": "正在启动..."
+    # main.c, wifiui.c
+    "Cancel": "取消"
+    # wifiui.c
+    "Choose a network": "选择网络"
+    # main.c
+    "Console log level": "控制台日志级别"
+    # elfperm.c
+    "Deletes or renames files": "删除或重命名文件"
+    # wifiui.c
+    "Done": "完成"
+    # main.c
+    "File types it names:": "它提到的文件类型："
+    # wifiui.c
+    "Forget": "删除"
+    # wifiui.c
+    "Forget %s? Avoidant and its apps stop joining it.": "删除 %s？Avoidant 和它的应用将不再连接它。"
+    # wifiui.c
+    "Found the networks but not their key. Put the M5Launcher .bin it came from on the card or the drive, in the top folder or one folder down.": "找到了网络，但没有找到密钥。请把对应的 M5Launcher .bin 放到存储卡或U盘的根目录或下一级文件夹。"
+    # main.c
+    "From the computer on USB-C": "来自 USB-C 上的电脑"
+    # wifiui.c
+    "Hide": "隐藏"
+    # wifiui.c
+    "Import from M5Launcher": "从 M5Launcher 导入"
+    # wifiui.c
+    "Import: config.conf and its M5Launcher .bin.": "导入：config.conf 及其 M5Launcher .bin。"
+    # main.c
+    "In a box, kept from the rest.": "在沙盒中，与其余隔离。"
+    # main.c
+    "In a box. It uses:": "在沙盒中。它使用："
+    # main.c
+    "Install": "安装"
+    # main.c
+    "Install to app2?": "安装到 app2？"
+    # main.c
+    "Installed, but could not boot it: %s": "已安装，但无法启动：%s"
+    # main.c
+    "Installing": "正在安装"
+    # main.c
+    "It replaces what app2 holds.": "它会替换 app2 中的内容。"
+    # main.c
+    "It would not load (%d). The log names the symbol it lacked.": "无法加载（%d）。日志中有缺少的符号。"
+    # main.c
+    "It would not load in a box (%s). The log names what it lacked.": "无法在沙盒中加载（%s）。日志中有缺少的内容。"
+    # main.c
+    "Its writes have no folder limit": "它的写入不受文件夹限制"
+    # wifiui.c
+    "Join and save": "连接并保存"
+    # wifiui.c
+    "Joined and saved %s. Apps that use the network list have it now.": "已连接并保存 %s。使用网络列表的应用现在都能用它。"
+    # wifiui.c
+    "Joining %s...": "正在连接 %s..."
+    # wifiui.c
+    "Keep": "保留"
+    # main.c
+    "Libraries": "库"
+    # wifiui.c
+    "Listening for networks...": "正在搜索网络..."
+    # main.c
+    "Loading": "正在加载"
+    # wifiui.c
+    "Looking for the key...": "正在查找密钥..."
+    # main.c
+    "More": "更多"
+    # main.c
+    "Names no path on a volume": "未提到卷上的路径"
+    # wifiui.c
+    "Network": "网络"
+    # wifiui.c
+    "Network name": "网络名称"
+    # elfperm.c
+    "Network: Wi-Fi, sockets": "网络：Wi-Fi、套接字"
+    # wifiui.c
+    "Networks with no password are not kept.": "不保存没有密码的网络。"
+    # wifiui.c
+    "Networks with no password are not kept: every app would join them without asking.": "不保存没有密码的网络：否则每个应用都会不经询问就连接。"
+    # main.c, wifiui.c
+    "Next": "下一首"
+    # wifiui.c
+    "No answer from %.32s. Try again, nearer it.": "%.32s 没有回应。请靠近后重试。"
+    # wifiui.c
+    "No config.conf with a Wi-Fi list on the card or the drive.": "存储卡或U盘上没有带 Wi-Fi 列表的 config.conf。"
+    # main.c
+    "No folders or apps here.": "这里没有文件夹或应用。"
+    # main.c
+    "No microSD card or USB drive.": "没有 microSD 卡或U盘。"
+    # main.c
+    "No network: the box has none": "无网络：沙盒没有网络"
+    # main.c
+    "No room for a box: %u KB of PSRAM in one block.": "沙盒空间不足：连续 PSRAM 只有 %u KB。"
+    # wifiui.c
+    "None yet.": "还没有。"
+    # main.c
+    "Not booted": "未启动"
+    # main.c
+    "Not installed": "未安装"
+    # main.c
+    "Not read": "未读取"
+    # main.c
+    "Not run": "未运行"
+    # wifiui.c
+    "Not saved: %s.": "未保存：%s。"
+    # main.c, wifiui.c
+    "OK": "确定"
+    # main.c
+    "Off during a transfer, whatever this says.": "传输期间总是关闭，无论此处设置。"
+    # main.c
+    "On the USB-C port, Avoidant's and a running app's.": "在 USB-C 端口上，Avoidant 和运行中应用的日志。"
+    # wifiui.c
+    "Open network": "开放网络"
+    # wifiui.c
+    "Other or hidden network": "其他或隐藏网络"
+    # wifiui.c
+    "Other or hidden network (hidden nearby)": "其他或隐藏网络（附近有隐藏）"
+    # wifiui.c
+    "Out of memory.": "内存不足。"
+    # wifiui.c
+    "Password": "密码"
+    # main.c
+    "Paths it names:": "它提到的路径："
+    # elfperm.c
+    "Pins: UART, I2C, GPIO": "引脚：UART、I2C、GPIO"
+    # elfperm.c
+    "Plays sound": "播放声音"
+    # main.c
+    "Power off": "自动关机"
+    # main.c, wifiui.c
+    "Prev": "上一页"
+    # main.c
+    "Reading": "正在读取"
+    # elfperm.c
+    "Reads files and folders": "读取文件和文件夹"
+    # elfperm.c
+    "Reads settings": "读取设置"
+    # elfperm.c
+    "Reads the battery": "读取电池"
+    # elfperm.c
+    "Records from a microphone": "用麦克风录音"
+    # main.c, wifiui.c
+    "Rescan": "刷新"
+    # elfperm.c
+    "Restarts the board": "重启设备"
+    # main.c
+    "Run": "运行"
+    # main.c
+    "Run?": "运行？"
+    # main.c
+    "Runs now, from the card. app2 is kept.": "马上从存储卡运行，保留 app2。"
+    # wifiui.c
+    "Saved": "已保存"
+    # elfperm.c
+    "Saves settings": "保存设置"
+    # elfperm.c
+    "Sets the clock": "设置时钟"
+    # main.c
+    "Settings": "设置"
+    # wifiui.c
+    "Show": "显示"
+    # wifiui.c
+    "Starting the radio...": "正在启动无线电..."
+    # wifiui.c
+    "Stopping the radio...": "正在关闭无线电..."
+    # wifiui.c
+    "The list is full: adding one drops the oldest.": "列表已满：添加新的会删除最旧的。"
+    # wifiui.c
+    "The radio did not come up. The log says why.": "无线电未能启动。原因见日志。"
+    # wifiui.c
+    "The scan failed. The log says why.": "扫描失败。原因见日志。"
+    # main.c
+    "The screen and touch, no more": "仅屏幕和触摸"
+    # wifiui.c
+    "This takes a while.": "这需要一些时间。"
+    # main.c
+    "Touch the screen for the menu": "触摸屏幕进入菜单"
+    # main.c
+    "Trusted: it can reach anything.": "受信任：它能访问一切。"
+    # main.c
+    "Trusted: the whole board.": "受信任：整个设备。"
+    # wifiui.c
+    "Type the network's name.": "请输入网络名称。"
+    # elfperm.c
+    "USB host: port power, audio": "USB 主机：端口供电、音频"
+    # main.c
+    "Up": "上级"
+    # wifiui.c
+    "Up to half a minute.": "最多半分钟。"
+    # main.c
+    "Uses": "使用"
+    # elfperm.c
+    "Uses the camera": "使用相机"
+    # main.c
+    "What it names:": "它提到的："
+    # main.c, wifiui.c
+    "Wi-Fi networks": "Wi-Fi 网络"
+    # elfperm.c
+    "Writes files, makes folders": "写入文件、创建文件夹"
+    # main.c
+    "and %d more": "还有 %d 个"
+    # main.c
+    "and %u more": "还有 %u 个"
+    # main.c
+    "app2 could not be marked to boot.": "无法将 app2 设为启动项。"
+    # wifiui.c
+    "as the router spells it": "与路由器上的拼写一致"
+    # main.c
+    "box %s": "沙盒 %s"
+    # wifiui.c
+    "config.conf has no secured networks to import.": "config.conf 中没有可导入的加密网络。"
+    # wifiui.c
+    "from M5Launcher": "来自 M5Launcher"
+    # main.c
+    "in %d": "%d 秒后"
+    # wifiui.c
+    "joined, ": "已连接，"
+    # wifiui.c
+    "key": "密钥"
+    # main.c
+    "microSD and USB": "microSD 和 USB"
+    # wifiui.c
+    "open": "开放"
+    # wifiui.c
+    "passphrase": "密码短语"
+    # wifiui.c
+    "saved, ": "已保存，"
+    # wifiui.c
+    "space": "空格"
+    # main.c
+    "trusted %s": "受信任 %s"
+    # main.c
+    "waiting for the sender...": "等待发送方..."
+  plural:
+    "%d .bin files here are not ESP32-P4 apps":
+      other: "这里有 %d 个 .bin 文件不是 ESP32-P4 应用"
+    "%d heard, strongest first":
+      other: "收到 %d 个，信号强的在前"
+    "Networks (%d saved)":
+      other: "网络（已保存 %d 个）"
+    "Saved %d networks. Apps that use the network list have them now.":
+      other: "已保存 %d 个网络。使用网络列表的应用现在都能用。"
+    "Saved %d networks. The rest were open, damaged or already unusable. Apps that use the network list have them now.":
+      other: "已保存 %d 个网络。其余为开放、损坏或已不可用。使用网络列表的应用现在都能用。"

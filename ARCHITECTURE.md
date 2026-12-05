@@ -1345,3 +1345,54 @@ the page's new version parsing in Node, on Avoidant's answer old and
 new, Errant's with a log line before its title, and a bare one;
 console.c and vol.c compiled for the P4 against ESP-IDF 6.1.1, -Werror.
 *Not checked:* a full build, which needs the registry; a Tab5.
+
+### u-avoidant-0016 -- the screen in seven languages
+
+Defeatist's languages -- English, 简体中文, 日本語, Español, Português,
+Français, Italiano -- and its machinery, by way of Errant Moving Map's:
+`main/i18n.h`'s `_()`, `N_()`, `_p()` and `same()`, the English as the
+key, `m5tab5/tools/i18n.py` extracting the marked literals into
+`m5tab5/i18n/<locale>.yml` and compiling those into `main/i18n_tab.c`,
+the translations one deflated block inflated once into PSRAM with the
+ROM's tinfl (`main/i18n.c`, Defeatist's as it is: the launcher is not in
+a box, so the ROM is in reach).
+
+Language is first on the settings page, above the log level: its
+heading stays "Language", the button names the language in itself and
+the note the next one, so a reader lost in a language finds the top of
+the page. A tap goes round the seven; kept in NVS, `lang` in
+`duplicitous` beside `loglevel` (`settings_lang()`).
+
+Marked: the menu, its rows and footer, the autoboot countdown,
+Install?, Run? and Uses (elfperm.c's group names `N_()`), the ends of a
+boxed app, the transfer screen, the settings page, and every Wi-Fi
+screen -- 132 strings and 5 plurals. Not: file and folder names, SSIDs,
+the volumes' labels (feckless's), the log levels (ESP-IDF's names),
+the libraries, sizes, the reasons install.c and elfrun.c give (English,
+as the log has them), the security names (WPA2...), the transfer's own
+heading (feckless_console's), and the console's protocol. A sentence
+the English built of a word slotted in ("%d .bin file%s here %s", "--
+saved; this replaces it", "(the rest were open...)") is whole sentences
+now; the import's result is two sentences where it was a parenthesis.
+A boxed app's end goes to the log in English and to the screen
+translated (box_end_text()); the Uses report is logged as drawn, in the
+screen's language. Buffers the translations are written into are
+larger, for CJK's three bytes a character.
+
+Every translated button label measured against its button at scale 3
+(18 px a half-width cell, 36 a full one, the label's 16 px of margin):
+the long ones are shorter words (Rescan is 刷新, 再読込, Buscar, Relire,
+Rileggi). Every character of every translation is in Ark12's table, the
+font built in: a first draft's 即, 換, 覧 and 係 were not, and were
+reworded. Defeatist's translations are used where it has the key.
+
+Host: `make -C m5tab5/test/i18n` -- `tools/i18n.py check`, and with
+`MINIZ=<dir>` (pngle's miniz, the ROM's code) i18ntest: the table
+inflates, every key in every language, the language clamped,
+Accept-Language read (2116 checks). elfpermtest passes with the labels
+marked. Device: main.c, wifiui.c, settings.c, elfperm.c, i18n.c and
+i18n_tab.c compiled for the P4 at -O2, -Og and -Os, `-Wall -Werror`,
+against ESP-IDF 6.1.1 and feckless-libs at main (v0.13.5), the registry
+components stubbed where these files do not include them. *Not
+checked:* a full build, a Tab5. The translations are Claude's and not
+yet read by a native speaker.

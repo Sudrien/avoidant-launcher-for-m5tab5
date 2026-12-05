@@ -133,6 +133,19 @@ one tag in `main/idf_component.yml` (0030).
 - **`PHASE()` markers in main.c are temporary** (0013): out once a Tab5
   shows the restart dark after 0014.
 
+- **Text on the screen is marked for translation** (u-avoidant-0016):
+  `_("...")` where it is drawn, `N_("...")` in a static table and `_()`
+  where it is drawn, `_p("...", n)` for a count, `same("...")` for
+  English kept on purpose -- `main/i18n.h`. Then `./tools/i18n.py
+  extract` (in `m5tab5/`), the six other YAML files' new entries
+  translated (or `~`, which draws the English), and `./tools/i18n.py
+  compile`; the YAML and `main/i18n_tab.c` go in the same patch, and
+  `make -C m5tab5/test/i18n` fails if they are stale. A format string
+  keeps its key's conversions, in order. A sentence is one key, never
+  pieces glued. Log lines, console replies, NVS keys and anything read
+  back are never marked. A translation Claude writes is named in the
+  commit message as not yet read by a native speaker.
+
 ## web/
 
 ### Step 3 and Avoidant's console

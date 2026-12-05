@@ -52,6 +52,7 @@
 #include "install.h"
 #include "libversions.h"     /* 0028: generated, cmake/libversions.cmake */
 #include "settings.h"        /* 0028 */
+#include "i18n.h"            /* u-avoidant-0016 */
 #include "vol.h"
 #include "wifistore.h"       /* 0051 */
 #include "wifiui.h"          /* 0051 */
@@ -155,7 +156,7 @@ static void message(const char *title, const char *body, uint16_t c)
     gfx_fill_rect(0, 0, W, H, C_BG);
     header(title, NULL);
     gfx_draw_para(PAD, HEAD_H + 40, body, SCALE, W - 2 * PAD, TEXT_H + 10, 20, c);
-    button(PAD, H - FOOT_H + 20, W - 2 * PAD, FOOT_H - 40, "OK", C_BTN);
+    button(PAD, H - FOOT_H + 20, W - 2 * PAD, FOOT_H - 40, _("OK"), C_BTN);
     show();
     int x, y;
     do wait_tap(&x, &y, -1); while (!hit(x, y, 0, H - FOOT_H, W, FOOT_H));
@@ -185,9 +186,11 @@ static bool gear_hit(int x, int y)
     return y < HEAD_H && x >= W - HEAD_H;
 }
 
+/* u-avoidant-0016: ESP-IDF's own names, as the log prints them, in every
+ * language. */
 static const struct { esp_log_level_t level; const char *name; } k_levels[] = {
-    { ESP_LOG_NONE, "None" }, { ESP_LOG_ERROR, "Error" }, { ESP_LOG_WARN, "Warn" },
-    { ESP_LOG_INFO, "Info" }, { ESP_LOG_DEBUG, "Debug" },
+    { ESP_LOG_NONE, same("None") }, { ESP_LOG_ERROR, same("Error") }, { ESP_LOG_WARN, same("Warn") },
+    { ESP_LOG_INFO, same("Info") }, { ESP_LOG_DEBUG, same("Debug") },
 };
 #define N_LEVELS    (int)(sizeof k_levels / sizeof k_levels[0])
 
@@ -201,47 +204,70 @@ static const struct { esp_log_level_t level; const char *name; } k_levels[] = {
  * which until now went off only when an app asked as it ended. Two taps
  * from the menu, the gear and this, so a stray one does not do it.
  */
+/*
+ * u-avoidant-0016: the language, first on the page, as Errant's and
+ * Defeatist's: nothing on its line is translated -- the heading stays
+ * "Language", the button names the language in itself, and the note the
+ * one a tap goes to, in itself too -- so a reader who lands in one they
+ * cannot read finds the top of the page and reads their own. A tap goes
+ * round Defeatist's seven, and is kept (settings.h).
+ */
 static void power_off(void);
 static void settings_page(void)
 {
     const int lscale = SCALE - 1, lh = GFX_GLYPH_H(lscale) + 10;
     const int bw = (W - (N_LEVELS + 1) * PAD / 2) / N_LEVELS, bh = 80;
-    const int by = HEAD_H + 30 + TEXT_H + 20;
     const int fy = H - FOOT_H + 20, fh = FOOT_H - 40;
     const int ih = 80;
+    /* u-avoidant-0016: the language's heading, button and note, then a
+     * rule, then the log level as before, lower by that much */
+    const int ly = HEAD_H + 30 + TEXT_H + 16;
+    const int lgy = ly + ih + 16 + lh + 30;
+    const int by = lgy + TEXT_H + 20;
     for (;;) {
         const esp_log_level_t cur = settings_log_level();
         gfx_fill_rect(0, 0, W, H, C_BG);
-        header("Settings", avoidant_title());
+        header(_("Settings"), avoidant_title());
 
-        text(PAD, HEAD_H + 30, "Console log level", W - 2 * PAD, C_TEXT);
+        text(PAD, HEAD_H + 30, same("Language"), W - 2 * PAD, C_TEXT);
+        button(PAD, ly, W - 2 * PAD, ih, i18n_lang_name(i18n_lang()), C_BTN);
+        {
+            char next[64];
+            snprintf(next, sizeof next, "%s %s", same("Next:"),
+                     i18n_lang_name((i18n_lang_t)((i18n_lang() + 1) % I18N_LANG_COUNT)));
+            gfx_draw_text(PAD, ly + ih + 16, next, lscale, W - 2 * PAD, C_DIM);
+        }
+        gfx_fill_rect(0, lgy - 16, W, 2, C_RULE);
+
+        text(PAD, lgy, _("Console log level"), W - 2 * PAD, C_TEXT);
         for (int i = 0; i < N_LEVELS; i++)
             button(PAD / 2 + i * (bw + PAD / 2), by, bw, bh, k_levels[i].name,
                    k_levels[i].level == cur ? C_GO : C_BTN);
         int y = by + bh + 16;
-        gfx_draw_text(PAD, y, "On the USB-C port, Avoidant's and a running app's.",
+        gfx_draw_text(PAD, y, _("On the USB-C port, Avoidant's and a running app's."),
                       lscale, W - 2 * PAD, C_DIM);
         y += lh;
-        gfx_draw_text(PAD, y, "Off during a transfer, whatever this says.",
+        gfx_draw_text(PAD, y, _("Off during a transfer, whatever this says."),
                       lscale, W - 2 * PAD, C_DIM);
         y += lh + 30;
 
         gfx_fill_rect(0, y - 16, W, 2, C_RULE);             /* 0045 */
-        text(PAD, y, "Wi-Fi networks", W - 2 * PAD, C_TEXT);
+        text(PAD, y, _("Wi-Fi networks"), W - 2 * PAD, C_TEXT);
         y += TEXT_H + 16;
         const int iy = y;
         {   /* 0051: the saved list, Add and Forget; the import moved there */
-            char lbl[48];
-            snprintf(lbl, sizeof lbl, "Networks (%d saved)", wifistore_count());
+            char lbl[96];
+            const int nsaved = wifistore_count();
+            snprintf(lbl, sizeof lbl, _p("Networks (%d saved)", nsaved), nsaved);
             button(PAD, iy, W - 2 * PAD, ih, lbl, C_BTN);
         }
         y += ih + 16;
-        gfx_draw_text(PAD, y, "Add from a scan, forget, or import from M5Launcher.",
+        gfx_draw_text(PAD, y, _("Add from a scan, forget, or import from M5Launcher."),
                       lscale, W - 2 * PAD, C_DIM);
         y += lh + 30;
 
         gfx_fill_rect(0, y - 16, W, 2, C_RULE);
-        text(PAD, y, "Libraries", W - 2 * PAD, C_TEXT);
+        text(PAD, y, _("Libraries"), W - 2 * PAD, C_TEXT);
         y += TEXT_H + 16;
         /* three columns: module, its checkout, its licence */
         const int cx1 = PAD, cx2 = W * 52 / 100, cx3 = W * 74 / 100;
@@ -252,15 +278,15 @@ static void settings_page(void)
             gfx_draw_text(cx3, y, k_libversions[i][2], lscale, W - PAD - cx3, C_DIM);
         }
         if (shown < LIBVERSIONS_COUNT) {
-            char more[32];
-            snprintf(more, sizeof more, "and %d more", LIBVERSIONS_COUNT - shown);
+            char more[64];
+            snprintf(more, sizeof more, _("and %d more"), LIBVERSIONS_COUNT - shown);
             gfx_draw_text(cx1, y, more, lscale, W - 2 * PAD, C_DIM);
         }
 
         /* 0065: Back, and Power off at its right, a third of the row */
         const int pw = (W - 3 * PAD) / 3, bkw = W - 3 * PAD - pw;
-        button(PAD, fy, bkw, fh, "Back", C_BTN);
-        button(2 * PAD + bkw, fy, pw, fh, "Power off", C_BAD);
+        button(PAD, fy, bkw, fh, _("Back"), C_BTN);
+        button(2 * PAD + bkw, fy, pw, fh, _("Power off"), C_BAD);
         show();
 
         int x, ty;
@@ -271,6 +297,11 @@ static void settings_page(void)
         }
         if (hit(x, ty, 0, H - FOOT_H, W, FOOT_H)) return;
         if (hit(x, ty, PAD, iy, W - 2 * PAD, ih)) { wifiui_page(); continue; }    /* 0051 */
+        if (hit(x, ty, PAD, ly, W - 2 * PAD, ih)) {                              /* u-avoidant-0016 */
+            settings_set_lang((i18n_lang_t)((i18n_lang() + 1) % I18N_LANG_COUNT));
+            ESP_LOGW(TAG, "language: %s", i18n_lang_code(i18n_lang()));
+            continue;
+        }
         for (int i = 0; i < N_LEVELS; i++)
             if (hit(x, ty, PAD / 2 + i * (bw + PAD / 2), by, bw, bh)) {
                 settings_set_log_level(k_levels[i].level);
@@ -391,13 +422,13 @@ static void install_and_boot(const entry_t *e)
 
     /* ask */
     gfx_fill_rect(0, 0, W, H, C_BG);
-    header("Install to app2?", path);
+    header(_("Install to app2?"), path);
     text_centred(H / 2 - 100, e->name, C_BIN);
     text_centred(H / 2 - 30, size, C_DIM);
-    text_centred(H / 2 + 40, "It replaces what app2 holds.", C_DIM);
+    text_centred(H / 2 + 40, _("It replaces what app2 holds."), C_DIM);
     const int bw = (W - 3 * PAD) / 2, by = H - FOOT_H + 20, bh = FOOT_H - 40;
-    button(PAD, by, bw, bh, "Cancel", C_BTN);
-    button(2 * PAD + bw, by, bw, bh, "Install", C_GO);
+    button(PAD, by, bw, bh, _("Cancel"), C_BTN);
+    button(2 * PAD + bw, by, bw, bh, _("Install"), C_GO);
     show();
     int x, y;
     for (;;) {
@@ -408,21 +439,21 @@ static void install_and_boot(const entry_t *e)
 
     /* write */
     gfx_fill_rect(0, 0, W, H, C_BG);
-    header("Installing", path);
+    header(_("Installing"), path);
     show();
-    char err[128];
+    char err[192];
     if (install_from_file(path, draw_progress, (void *)e->name, err, sizeof err) != ESP_OK) {
-        message("Not installed", err, C_BAD);
+        message(_("Not installed"), err, C_BAD);       /* install.c's reason: English, as the log's */
         return;
     }
 
     /* boot */
     gfx_fill_rect(0, HEAD_H, W, H - HEAD_H, C_BG);
-    text_centred(H / 2, "Booting...", C_TEXT);
+    text_centred(H / 2, _("Booting..."), C_TEXT);
     gfx_blit(HEAD_H, H);
     esp_err_t be = install_boot();
-    snprintf(err, sizeof err, "Installed, but could not boot it: %s", esp_err_to_name(be));
-    message("Not booted", err, C_BAD);
+    snprintf(err, sizeof err, _("Installed, but could not boot it: %s"), esp_err_to_name(be));
+    message(_("Not booted"), err, C_BAD);
 }
 
 /* ---- run an .elf in a box (u-avoidant-0001) ----------------------------- */
@@ -447,27 +478,30 @@ static void install_and_boot(const entry_t *e)
  * still decides on a board with less free. */
 #define BOX_MAX         (24 * 1024 * 1024)
 
-/* How the app ended, for the message. */
-static void box_end_text(const feckless_umode_end_t *end, char *out, size_t len)
+/* How the app ended, for the message -- u-avoidant-0016: translated for
+ * the screen, English for the log. */
+static void box_end_text(const feckless_umode_end_t *end, bool screen, char *out, size_t len)
 {
+#define T(s) (screen ? _(s) : (s))
     switch (end->reason) {
     case FECKLESS_UMODE_END_EXIT:
-        snprintf(out, len, "The app ended (status %u).", (unsigned)end->status);
+        snprintf(out, len, T("The app ended (status %u)."), (unsigned)end->status);
         break;
     case FECKLESS_UMODE_END_FAULT:
-        snprintf(out, len, "The app stopped: %s at 0x%08x (0x%08x). The box kept it from the rest.",
+        snprintf(out, len, T("The app stopped: %s at 0x%08x (0x%08x). The box kept it from the rest."),
                  feckless_umode_cause_name(end->mcause), (unsigned)end->pc, (unsigned)end->mtval);
         break;
     case FECKLESS_UMODE_END_STACK:
-        snprintf(out, len, "The app ran out of stack at 0x%08x.", (unsigned)end->sp_pc);
+        snprintf(out, len, T("The app ran out of stack at 0x%08x."), (unsigned)end->sp_pc);
         break;
     case FECKLESS_UMODE_END_KILLED:
-        snprintf(out, len, "The app gave up. The log says why.");
+        snprintf(out, len, "%s", T("The app gave up. The log says why."));
         break;
     default:
-        snprintf(out, len, "The app was not run.");
+        snprintf(out, len, "%s", T("The app was not run."));
         break;
     }
+#undef T
 }
 
 /* u-avoidant-0003. A fault's pc, and for an access fault the address it
@@ -566,11 +600,11 @@ static void run_boxed(const char *name, uint8_t *image, size_t len)
     size_t box = big > BOX_MARGIN ? big - BOX_MARGIN : 0;
     if (box > BOX_MAX) box = BOX_MAX;
     box &= ~(size_t)63;
-    char err[160];
+    char err[256];          /* u-avoidant-0016: a translation's room */
     if (box < BOX_MIN) {
         heap_caps_free(image);
-        snprintf(err, sizeof err, "No room for a box: %u KB of PSRAM in one block.", (unsigned)(big / 1024));
-        message("Not run", err, C_BAD);
+        snprintf(err, sizeof err, _("No room for a box: %u KB of PSRAM in one block."), (unsigned)(big / 1024));
+        message(_("Not run"), err, C_BAD);
         return;
     }
 
@@ -593,9 +627,9 @@ static void run_boxed(const char *name, uint8_t *image, size_t len)
     const esp_err_t e = feckless_umode_load(image, len, calls, n, (uint32_t)box, BOX_STACK, &app);
     heap_caps_free(image);                      /* relocated into the box, or not at all */
     if (e != ESP_OK) {
-        snprintf(err, sizeof err, "It would not load in a box (%s). The log names what it lacked.",
+        snprintf(err, sizeof err, _("It would not load in a box (%s). The log names what it lacked."),
                  esp_err_to_name(e));
-        message("Not run", err, C_BAD);
+        message(_("Not run"), err, C_BAD);
         return;
     }
 
@@ -612,11 +646,12 @@ static void run_boxed(const char *name, uint8_t *image, size_t len)
     /* u-avoidant-0003: what the panel says, in the log too, and where the
      * fault is in the app's ELF -- before unload, while the image is there
      * to say. The panel was the only place the cause and pc went. */
-    box_end_text(&end, err, sizeof err);
     if (end.reason != FECKLESS_UMODE_END_EXIT) {
+        box_end_text(&end, false, err, sizeof err);
         ESP_LOGE(TAG, "%s: %s", name, err);
         box_log_where(app, name, &end);
     }
+    box_end_text(&end, true, err, sizeof err);
     feckless_umode_unload(app);
     /* 0059: what it meant by ending, taken once, before the box's state
      * is let go, whatever the end's reason: the app ends by esp_restart(),
@@ -668,51 +703,53 @@ static void uses_add(uint16_t c, bool tail, const char *fmt, ...)
 static void show_uses(const entry_t *e, const char *path)
 {
     gfx_fill_rect(0, 0, W, H, C_BG);
-    header("Reading", path);
+    header(_("Reading"), path);
     show();
     char err[128];
     if (elfrun_perms(path, &s_perm, err, sizeof err) != ESP_OK) {
-        message("Not read", err, C_BAD);
+        message(_("Not read"), err, C_BAD);
         return;
     }
     const elfperm_t *p = &s_perm;
     const bool boxed = e->kind == KIND_BOX;
 
     s_uses_n = 0;
-    if (boxed) uses_add(C_ELF, false, "In a box. It uses:");
+    /* u-avoidant-0016: in the screen's language, and so in the log's
+     * copy of the report below; the paths and types are as named. */
+    if (boxed) uses_add(C_ELF, false, "%s", _("In a box. It uses:"));
     else {
-        uses_add(C_TRUST, false, "Trusted: it can reach anything.");
-        uses_add(C_TRUST, false, "What it names:");
+        uses_add(C_TRUST, false, "%s", _("Trusted: it can reach anything."));
+        uses_add(C_TRUST, false, "%s", _("What it names:"));
     }
     for (int b = 0; b < ELFPERM_GROUPS; b++) {
         const uint32_t bit = 1u << b;
         if (!(p->groups & bit)) continue;
         if (boxed && (bit == ELFPERM_NVS_R || bit == ELFPERM_NVS_W)) {
             char ns[BOXNS_LEN + 1];
-            if (boxns_for(e->name, ns)) uses_add(C_TEXT, false, "%s: \"%s\"", elfperm_label(bit), ns);
-            else uses_add(C_DIM, false, "%s: none allowed", elfperm_label(bit));
+            if (boxns_for(e->name, ns)) uses_add(C_TEXT, false, "%s: \"%s\"", _(elfperm_label(bit)), ns);
+            else uses_add(C_DIM, false, _("%s: none allowed"), _(elfperm_label(bit)));
             continue;
         }
-        uses_add(C_TEXT, false, "%s", elfperm_label(bit));
+        uses_add(C_TEXT, false, "%s", _(elfperm_label(bit)));
     }
-    if (!p->groups) uses_add(C_TEXT, false, "The screen and touch, no more");
+    if (!p->groups) uses_add(C_TEXT, false, "%s", _("The screen and touch, no more"));
     /* No write filter is set (feckless_box_calls_write_filter()): a box
      * app's writes may go anywhere on the card or the drive. */
     if (boxed && (p->groups & (ELFPERM_WRITE | ELFPERM_DELETE)))
-        uses_add(C_TRUST, false, "Its writes have no folder limit");
-    if (boxed) uses_add(C_DIM, false, "No network: the box has none");
-    uses_add(C_DIM, false, "%u imports (%u ungrouped)",
+        uses_add(C_TRUST, false, "%s", _("Its writes have no folder limit"));
+    if (boxed) uses_add(C_DIM, false, "%s", _("No network: the box has none"));
+    uses_add(C_DIM, false, _("%u imports (%u ungrouped)"),
              (unsigned)p->imports, (unsigned)p->other);
 
     if (p->npaths) {
-        uses_add(C_DIM, false, "Paths it names:");
+        uses_add(C_DIM, false, "%s", _("Paths it names:"));
         for (uint32_t i = 0; i < p->npaths; i++) uses_add(C_TEXT, true, "%s", p->paths[i]);
-        if (p->paths_more) uses_add(C_DIM, false, "and %u more", (unsigned)p->paths_more);
+        if (p->paths_more) uses_add(C_DIM, false, _("and %u more"), (unsigned)p->paths_more);
     } else {
-        uses_add(C_DIM, false, "Names no path on a volume");
+        uses_add(C_DIM, false, "%s", _("Names no path on a volume"));
     }
     if (p->nexts) {
-        uses_add(C_DIM, false, "File types it names:");
+        uses_add(C_DIM, false, "%s", _("File types it names:"));
         char line[USES_W] = "";
         for (uint32_t i = 0; i < p->nexts; i++) {
             /* 31 characters a line at this scale */
@@ -724,7 +761,7 @@ static void show_uses(const entry_t *e, const char *path)
             strcat(line, p->exts[i]);
         }
         if (line[0]) uses_add(C_TEXT, false, "%s", line);
-        if (p->exts_more) uses_add(C_DIM, false, "and %u more", (unsigned)p->exts_more);
+        if (p->exts_more) uses_add(C_DIM, false, _("and %u more"), (unsigned)p->exts_more);
     }
 
     ESP_LOGI(TAG, "%s uses:", e->name);
@@ -737,14 +774,14 @@ static void show_uses(const entry_t *e, const char *path)
         char sub[320];
         if (pages > 1) snprintf(sub, sizeof sub, "%s  (%d/%d)", e->name, page + 1, pages);
         else snprintf(sub, sizeof sub, "%s", e->name);
-        header("Uses", sub);
+        header(_("Uses"), sub);
         for (int r = 0; r < USES_ROWS && page * USES_ROWS + r < s_uses_n; r++) {
             const int i = page * USES_ROWS + r, y = USES_TOP + r * USES_PITCH;
             if (s_uses_tail[i]) gfx_draw_text_tail(PAD, y, s_uses[i], SCALE, W - 2 * PAD, s_uses_c[i]);
             else text(PAD, y, s_uses[i], W - 2 * PAD, s_uses_c[i]);
         }
-        button(PAD, by, bw, bh, "Back", C_BTN);
-        if (pages > 1) button(2 * PAD + bw, by, bw, bh, "More", C_BTN);
+        button(PAD, by, bw, bh, _("Back"), C_BTN);
+        if (pages > 1) button(2 * PAD + bw, by, bw, bh, _("More"), C_BTN);
         show();
         int x, y;
         for (;;) {
@@ -778,23 +815,23 @@ static void run_elf(const entry_t *e)
 
 redraw:
     gfx_fill_rect(0, 0, W, H, C_BG);
-    header("Run?", path);
+    header(_("Run?"), path);
     text_centred(H / 2 - 100, e->name, C_ELF);
     text_centred(H / 2 - 30, size, C_DIM);
-    text_centred(H / 2 + 40, "Runs now, from the card. app2 is kept.", C_DIM);
+    text_centred(H / 2 + 40, _("Runs now, from the card. app2 is kept."), C_DIM);
     char abi[32];
-    snprintf(abi, sizeof abi, "feckless ABI v%d", FECKLESS_ABI_VERSION);
+    snprintf(abi, sizeof abi, same("feckless ABI v%d"), FECKLESS_ABI_VERSION);
     text_centred(H / 2 + 100, abi, C_DIM);
     /* u-avoidant-0008: which way, from the list's look at its imports */
     if (e->kind == KIND_BOX)
-        text_centred(H / 2 + 170, "In a box, kept from the rest.", C_ELF);
+        text_centred(H / 2 + 170, _("In a box, kept from the rest."), C_ELF);
     else
-        text_centred(H / 2 + 170, "Trusted: the whole board.", C_TRUST);
+        text_centred(H / 2 + 170, _("Trusted: the whole board."), C_TRUST);
     /* u-avoidant-0009: Cancel, Uses, Run */
     const int bw = (W - 4 * PAD) / 3, by = H - FOOT_H + 20, bh = FOOT_H - 40;
-    button(PAD, by, bw, bh, "Cancel", C_BTN);
-    button(2 * PAD + bw, by, bw, bh, "Uses", C_BTN);
-    button(3 * PAD + 2 * bw, by, bw, bh, "Run", C_GO);
+    button(PAD, by, bw, bh, _("Cancel"), C_BTN);
+    button(2 * PAD + bw, by, bw, bh, _("Uses"), C_BTN);
+    button(3 * PAD + 2 * bw, by, bw, bh, _("Run"), C_GO);
     show();
     int x, y;
     for (;;) {
@@ -808,13 +845,13 @@ redraw:
     }
 
     gfx_fill_rect(0, 0, W, H, C_BG);
-    header("Loading", path);
+    header(_("Loading"), path);
     show();
     uint8_t *image = NULL;
     size_t len = 0;
-    char err[128];
+    char err[192];
     if (elfrun_load(path, &image, &len, draw_progress, (void *)e->name, err, sizeof err) != ESP_OK) {
-        message("Not run", err, C_BAD);
+        message(_("Not run"), err, C_BAD);
         return;
     }
 
@@ -838,8 +875,8 @@ redraw:
         vTaskDelete(NULL);
     }
     heap_caps_free(image);
-    snprintf(err, sizeof err, "It would not load (%d). The log names the symbol it lacked.", ret);
-    message("Not run", err, C_BAD);
+    snprintf(err, sizeof err, _("It would not load (%d). The log names the symbol it lacked."), ret);
+    message(_("Not run"), err, C_BAD);
 }
 
 /* ---- the menu ------------------------------------------------------------ */
@@ -863,8 +900,8 @@ static void show_xfer(void)
         if (g != drawn && now - last > 150 * 1000) {
             gfx_fill_rect(0, 0, W, H, C_BG);
             header(x.what, x.where);
-            text_centred(H / 2 - 160, "From the computer on USB-C", C_DIM);
-            text_centred(H / 2 - 90, x.name[0] ? x.name : "waiting for the sender...", C_BIN);
+            text_centred(H / 2 - 160, _("From the computer on USB-C"), C_DIM);
+            text_centred(H / 2 - 90, x.name[0] ? x.name : _("waiting for the sender..."), C_BIN);
             const int y = H / 2;
             gfx_fill_rect(PAD, y, W - 2 * PAD, 40, C_BTN);
             if (x.total)
@@ -930,7 +967,7 @@ static void menu(void)
         if (page >= pages) page = pages - 1;
 
         gfx_fill_rect(0, 0, W, H, C_BG);
-        header(avoidant_title(), s_dir[0] ? s_dir : "microSD and USB");
+        header(avoidant_title(), s_dir[0] ? s_dir : _("microSD and USB"));
         draw_gear();                    /* 0028 */
         for (int r = 0; r < ROWS; r++) {
             int i = page * ROWS + r - extra;
@@ -938,8 +975,8 @@ static void menu(void)
             if (i < -1 || (i == -1 && !have_app) || i >= s_n) break;
             if (i == -1) {
                 gfx_fill_rect(0, y, W, ROW_H - 2, RGB(28, 52, 36));
-                char s[96];
-                snprintf(s, sizeof s, "Boot app2: %s", app);
+                char s[160];
+                snprintf(s, sizeof s, _("Boot app2: %s"), app);
                 text(PAD, y + (ROW_H - TEXT_H) / 2, s, W - 2 * PAD, C_TEXT);
             } else {
                 const entry_t *e = &s_ents[i];
@@ -953,11 +990,11 @@ static void menu(void)
                     }
                     text(PAD, y + (ROW_H - TEXT_H) / 2, s, W - 2 * PAD, C_DIR);
                 } else {
-                    char sz[40], n[24];
+                    char sz[64], n[24];
                     fmt_size(n, sizeof n, (long)e->size);
                     /* u-avoidant-0008: an .elf says how it would run */
-                    if (e->kind == KIND_BOX) snprintf(sz, sizeof sz, "box %s", n);
-                    else if (e->kind == KIND_ELF) snprintf(sz, sizeof sz, "trusted %s", n);
+                    if (e->kind == KIND_BOX) snprintf(sz, sizeof sz, _("box %s"), n);
+                    else if (e->kind == KIND_ELF) snprintf(sz, sizeof sz, _("trusted %s"), n);
                     else snprintf(sz, sizeof sz, "%s", n);
                     int sw = gfx_text_w(sz, SCALE);
                     text(PAD, y + (ROW_H - TEXT_H) / 2, e->name, W - 3 * PAD - sw,
@@ -969,12 +1006,11 @@ static void menu(void)
         }
         if (s_n == 0)
             text(PAD, LIST_Y + (have_app ? ROW_H : 0) + 30,
-                 s_dir[0] ? "No folders or apps here." : "No microSD card or USB drive.",
+                 s_dir[0] ? _("No folders or apps here.") : _("No microSD card or USB drive."),
                  W - 2 * PAD, C_DIM);
         if (s_hidden && page == pages - 1) {
-            char note[64];
-            snprintf(note, sizeof note, "%d .bin file%s here %s not an ESP32-P4 app", s_hidden,
-                     s_hidden == 1 ? "" : "s", s_hidden == 1 ? "is" : "are");
+            char note[128];
+            snprintf(note, sizeof note, _p("%d .bin files here are not ESP32-P4 apps", s_hidden), s_hidden);
             int rows = s_n + extra - page * ROWS;     /* rows on this, the last, page */
             int ny = LIST_Y + rows * ROW_H + 30;
             if (s_n == 0) ny += TEXT_H + 30;            /* under "No folders or apps here." */
@@ -983,7 +1019,7 @@ static void menu(void)
 
         /* Up, Prev, Next, Rescan */
         const int bw = (W - 5 * PAD) / 4, by = H - FOOT_H + 20, bh = FOOT_H - 40;
-        const char *labels[4] = { "Up", "Prev", "Next", "Rescan" };
+        const char *labels[4] = { _("Up"), _("Prev"), _("Next"), _("Rescan") };
         bool on[4] = { s_dir[0] != '\0', page > 0, page < pages - 1, true };
         for (int b = 0; b < 4; b++)
             button(PAD + b * (bw + PAD), by, bw, bh, labels[b], on[b] ? C_BTN : C_RULE);
@@ -1010,7 +1046,7 @@ static void menu(void)
         int i = page * ROWS + (y - LIST_Y) / ROW_H - extra;
         if (i == -1 && have_app) {
             install_boot();
-            message("Not booted", "app2 could not be marked to boot.", C_BAD);
+            message(_("Not booted"), _("app2 could not be marked to boot."), C_BAD);
         } else if (i >= 0 && i < s_n) {
             if (s_ents[i].is_dir) {
                 size_t l = strlen(s_dir);   /* "" + "/sd", or "/sd" + "/bins" */
@@ -1065,12 +1101,12 @@ static void autoboot(void)
         if (left <= 0) break;
         gfx_fill_rect(0, 0, W, H, C_BG);
         header(avoidant_title(), NULL);
-        text_centred(H / 2 - 120, "Booting", C_DIM);
+        text_centred(H / 2 - 120, _("Booting"), C_DIM);
         text_centred(H / 2 - 50, app, C_BIN);
-        char s[32];
-        snprintf(s, sizeof s, "in %d", (left + 999) / 1000);
+        char s[48];
+        snprintf(s, sizeof s, _("in %d"), (left + 999) / 1000);
         text_centred(H / 2 + 20, s, C_DIM);
-        text_centred(H / 2 + 160, "Touch the screen for the menu", C_TEXT);
+        text_centred(H / 2 + 160, _("Touch the screen for the menu"), C_TEXT);
         show();
         int x, y;
         if (wait_tap(&x, &y, left < 250 ? left : 250)) { PHASE("autoboot: touched, to the menu"); return; }
@@ -1094,6 +1130,11 @@ void app_main(void)
     esp_log_level_set("nvs_handler", ESP_LOG_INFO);
     nvsh_log(NULL, true);
     esp_log_level_set("nvs_handler", settings_log_level());
+
+    /* u-avoidant-0016: the translations, inflated before anything draws,
+     * and the language they are drawn in, from NVS. */
+    i18n_init();
+    i18n_set_lang(settings_lang());
 
     /*
      * 0026: the line to start reading a log from, as Lothesome's 0005

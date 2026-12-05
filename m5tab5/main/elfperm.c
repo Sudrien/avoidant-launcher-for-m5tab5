@@ -5,6 +5,8 @@
  */
 #include "elfperm.h"
 
+#include "i18n.h"           /* u-avoidant-0016: N_(); main.c translates them */
+
 #include <string.h>
 
 #define SHT_PROGBITS   1
@@ -75,20 +77,20 @@ uint32_t elfperm_classify(const char *name)
 const char *elfperm_label(uint32_t bit)
 {
     switch (bit) {
-    case ELFPERM_READ:    return "Reads files and folders";
-    case ELFPERM_WRITE:   return "Writes files, makes folders";
-    case ELFPERM_DELETE:  return "Deletes or renames files";
-    case ELFPERM_NVS_R:   return "Reads settings";
-    case ELFPERM_NVS_W:   return "Saves settings";
-    case ELFPERM_SOUND:   return "Plays sound";
-    case ELFPERM_MIC:     return "Records from a microphone";
-    case ELFPERM_USB:     return "USB host: port power, audio";
-    case ELFPERM_CAMERA:  return "Uses the camera";
-    case ELFPERM_PINS:    return "Pins: UART, I2C, GPIO";
-    case ELFPERM_CLOCK:   return "Sets the clock";
-    case ELFPERM_RESTART: return "Restarts the board";
-    case ELFPERM_BATTERY: return "Reads the battery";
-    case ELFPERM_NET:     return "Network: Wi-Fi, sockets";
+    case ELFPERM_READ:    return N_("Reads files and folders");
+    case ELFPERM_WRITE:   return N_("Writes files, makes folders");
+    case ELFPERM_DELETE:  return N_("Deletes or renames files");
+    case ELFPERM_NVS_R:   return N_("Reads settings");
+    case ELFPERM_NVS_W:   return N_("Saves settings");
+    case ELFPERM_SOUND:   return N_("Plays sound");
+    case ELFPERM_MIC:     return N_("Records from a microphone");
+    case ELFPERM_USB:     return N_("USB host: port power, audio");
+    case ELFPERM_CAMERA:  return N_("Uses the camera");
+    case ELFPERM_PINS:    return N_("Pins: UART, I2C, GPIO");
+    case ELFPERM_CLOCK:   return N_("Sets the clock");
+    case ELFPERM_RESTART: return N_("Restarts the board");
+    case ELFPERM_BATTERY: return N_("Reads the battery");
+    case ELFPERM_NET:     return N_("Network: Wi-Fi, sockets");
     default:              return NULL;
     }
 }

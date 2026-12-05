@@ -1,0 +1,288 @@
+# en -- the screen's text. Edit the values; the keys are the
+# English in the source and are rewritten by ./tools/i18n.py extract.
+# ~ means not translated: the board shows the key. Then run
+# ./tools/i18n.py compile and commit main/i18n_tab.c with this file.
+# Format: tools/i18n.py's docstring.
+
+en:
+  singular:
+    # wifiui.c
+    "%.32s refused the password.": ~
+    # wifiui.c
+    "%.32s was not heard. Is the name right, and is it in range?": ~
+    # wifiui.c
+    "%d of %d saved, for every app": ~
+    # wifiui.c
+    "%d of %d saved; tried first": ~
+    # wifiui.c
+    "%s, %d dBm, channel %u": ~
+    # wifiui.c
+    "%s, %d dBm, channel %u -- saved; this replaces it": ~
+    # main.c
+    "%s: none allowed": ~
+    # main.c
+    "%u imports (%u ungrouped)": ~
+    # wifiui.c
+    "A password is 8 to 63 characters, or a key of exactly 64 hex digits. This is %u.": ~
+    # wifiui.c
+    "About four seconds.": ~
+    # wifiui.c
+    "Add a network": ~
+    # wifiui.c
+    "Add another": ~
+    # main.c
+    "Add from a scan, forget, or import from M5Launcher.": ~
+    # main.c, wifiui.c
+    "Back": ~
+    # main.c
+    "Boot app2: %s": ~
+    # main.c
+    "Booting": ~
+    # main.c
+    "Booting...": ~
+    # main.c, wifiui.c
+    "Cancel": ~
+    # wifiui.c
+    "Choose a network": ~
+    # main.c
+    "Console log level": ~
+    # elfperm.c
+    "Deletes or renames files": ~
+    # wifiui.c
+    "Done": ~
+    # main.c
+    "File types it names:": ~
+    # wifiui.c
+    "Forget": ~
+    # wifiui.c
+    "Forget %s? Avoidant and its apps stop joining it.": ~
+    # wifiui.c
+    "Found the networks but not their key. Put the M5Launcher .bin it came from on the card or the drive, in the top folder or one folder down.": ~
+    # main.c
+    "From the computer on USB-C": ~
+    # wifiui.c
+    "Hide": ~
+    # wifiui.c
+    "Import from M5Launcher": ~
+    # wifiui.c
+    "Import: config.conf and its M5Launcher .bin.": ~
+    # main.c
+    "In a box, kept from the rest.": ~
+    # main.c
+    "In a box. It uses:": ~
+    # main.c
+    "Install": ~
+    # main.c
+    "Install to app2?": ~
+    # main.c
+    "Installed, but could not boot it: %s": ~
+    # main.c
+    "Installing": ~
+    # main.c
+    "It replaces what app2 holds.": ~
+    # main.c
+    "It would not load (%d). The log names the symbol it lacked.": ~
+    # main.c
+    "It would not load in a box (%s). The log names what it lacked.": ~
+    # main.c
+    "Its writes have no folder limit": ~
+    # wifiui.c
+    "Join and save": ~
+    # wifiui.c
+    "Joined and saved %s. Apps that use the network list have it now.": ~
+    # wifiui.c
+    "Joining %s...": ~
+    # wifiui.c
+    "Keep": ~
+    # main.c
+    "Libraries": ~
+    # wifiui.c
+    "Listening for networks...": ~
+    # main.c
+    "Loading": ~
+    # wifiui.c
+    "Looking for the key...": ~
+    # main.c
+    "More": ~
+    # main.c
+    "Names no path on a volume": ~
+    # wifiui.c
+    "Network": ~
+    # wifiui.c
+    "Network name": ~
+    # elfperm.c
+    "Network: Wi-Fi, sockets": ~
+    # wifiui.c
+    "Networks with no password are not kept.": ~
+    # wifiui.c
+    "Networks with no password are not kept: every app would join them without asking.": ~
+    # main.c, wifiui.c
+    "Next": ~
+    # wifiui.c
+    "No answer from %.32s. Try again, nearer it.": ~
+    # wifiui.c
+    "No config.conf with a Wi-Fi list on the card or the drive.": ~
+    # main.c
+    "No folders or apps here.": ~
+    # main.c
+    "No microSD card or USB drive.": ~
+    # main.c
+    "No network: the box has none": ~
+    # main.c
+    "No room for a box: %u KB of PSRAM in one block.": ~
+    # wifiui.c
+    "None yet.": ~
+    # main.c
+    "Not booted": ~
+    # main.c
+    "Not installed": ~
+    # main.c
+    "Not read": ~
+    # main.c
+    "Not run": ~
+    # wifiui.c
+    "Not saved: %s.": ~
+    # main.c, wifiui.c
+    "OK": ~
+    # main.c
+    "Off during a transfer, whatever this says.": ~
+    # main.c
+    "On the USB-C port, Avoidant's and a running app's.": ~
+    # wifiui.c
+    "Open network": ~
+    # wifiui.c
+    "Other or hidden network": ~
+    # wifiui.c
+    "Other or hidden network (hidden nearby)": ~
+    # wifiui.c
+    "Out of memory.": ~
+    # wifiui.c
+    "Password": ~
+    # main.c
+    "Paths it names:": ~
+    # elfperm.c
+    "Pins: UART, I2C, GPIO": ~
+    # elfperm.c
+    "Plays sound": ~
+    # main.c
+    "Power off": ~
+    # main.c, wifiui.c
+    "Prev": ~
+    # main.c
+    "Reading": ~
+    # elfperm.c
+    "Reads files and folders": ~
+    # elfperm.c
+    "Reads settings": ~
+    # elfperm.c
+    "Reads the battery": ~
+    # elfperm.c
+    "Records from a microphone": ~
+    # main.c, wifiui.c
+    "Rescan": ~
+    # elfperm.c
+    "Restarts the board": ~
+    # main.c
+    "Run": ~
+    # main.c
+    "Run?": ~
+    # main.c
+    "Runs now, from the card. app2 is kept.": ~
+    # wifiui.c
+    "Saved": ~
+    # elfperm.c
+    "Saves settings": ~
+    # elfperm.c
+    "Sets the clock": ~
+    # main.c
+    "Settings": ~
+    # wifiui.c
+    "Show": ~
+    # wifiui.c
+    "Starting the radio...": ~
+    # wifiui.c
+    "Stopping the radio...": ~
+    # wifiui.c
+    "The list is full: adding one drops the oldest.": ~
+    # wifiui.c
+    "The radio did not come up. The log says why.": ~
+    # wifiui.c
+    "The scan failed. The log says why.": ~
+    # main.c
+    "The screen and touch, no more": ~
+    # wifiui.c
+    "This takes a while.": ~
+    # main.c
+    "Touch the screen for the menu": ~
+    # main.c
+    "Trusted: it can reach anything.": ~
+    # main.c
+    "Trusted: the whole board.": ~
+    # wifiui.c
+    "Type the network's name.": ~
+    # elfperm.c
+    "USB host: port power, audio": ~
+    # main.c
+    "Up": ~
+    # wifiui.c
+    "Up to half a minute.": ~
+    # main.c
+    "Uses": ~
+    # elfperm.c
+    "Uses the camera": ~
+    # main.c
+    "What it names:": ~
+    # main.c, wifiui.c
+    "Wi-Fi networks": ~
+    # elfperm.c
+    "Writes files, makes folders": ~
+    # main.c
+    "and %d more": ~
+    # main.c
+    "and %u more": ~
+    # main.c
+    "app2 could not be marked to boot.": ~
+    # wifiui.c
+    "as the router spells it": ~
+    # main.c
+    "box %s": ~
+    # wifiui.c
+    "config.conf has no secured networks to import.": ~
+    # wifiui.c
+    "from M5Launcher": ~
+    # main.c
+    "in %d": ~
+    # wifiui.c
+    "joined, ": ~
+    # wifiui.c
+    "key": ~
+    # main.c
+    "microSD and USB": ~
+    # wifiui.c
+    "open": ~
+    # wifiui.c
+    "passphrase": ~
+    # wifiui.c
+    "saved, ": ~
+    # wifiui.c
+    "space": ~
+    # main.c
+    "trusted %s": ~
+    # main.c
+    "waiting for the sender...": ~
+  plural:
+    "%d .bin files here are not ESP32-P4 apps":
+      one: "%d .bin file here is not an ESP32-P4 app"
+      other: ~
+    "%d heard, strongest first":
+      one: ~
+      other: ~
+    "Networks (%d saved)":
+      one: ~
+      other: ~
+    "Saved %d networks. Apps that use the network list have them now.":
+      one: "Saved %d network. Apps that use the network list have it now."
+      other: ~
+    "Saved %d networks. The rest were open, damaged or already unusable. Apps that use the network list have them now.":
+      one: "Saved %d network. The rest were open, damaged or already unusable. Apps that use the network list have it now."
+      other: ~
