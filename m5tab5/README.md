@@ -64,6 +64,15 @@ The gear at the top right of the menu opens them:
 - **Libraries** -- each module built in, its version and its licence.
 - **Power off**.
 
+Only Latin is built into the firmware's font, with every character of
+Avoidant's words and its apps' (Defeatist's, Errant Moving Map's) in
+all seven languages. Anything else -- a file, folder or network name in
+Cyrillic, Greek, Hangul, Arabic or most of CJK, or an app's -- needs
+the fonts on the card, in `/.feckless/fonts`, which the apps share; when
+one is needed with the card in and the internet up, Avoidant asks
+whether to download them (about 1 MB, from the feckless-libs release
+the build was made against).
+
 At boot Avoidant joins the strongest saved network in range, if any,
 for NTP, and keeps the time on the Tab5's RTC, so an app run without a
 network still starts from a synced clock. The radio is taken down
@@ -196,7 +205,10 @@ exFAT fatfs is IDF's component (Apache-2.0) around ChaN's FatFs (a
 BSD-style notice that travels with it). `components/esp_ipa` is
 Espressif's ISP algorithms, vendored for the P4's pre-v3 silicon
 (ESPRESSIF MIT; its VENDORED.md says why), and `camera/` holds the
-camera's tuning (the same licence; its README says what changed). Ark12 in the graphics handler is SIL OFL-1.1. The panel is the rev 2 Tab5's
+camera's tuning (the same licence; its README says what changed). Ark12 in the graphics handler is SIL OFL-1.1, and so are the
+glyphs of the screen's words the firmware builds in, cut from Fusion
+Pixel (Ark Pixel, Cubic 11 and Galmuri); the download puts their
+licences beside the fonts on the card. The panel is the rev 2 Tab5's
 ST7121; a rev 1 board's ILI9881C stays dark.
 
 MIT License; see [LICENSE](../LICENSE).

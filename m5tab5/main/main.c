@@ -53,6 +53,7 @@
 #include "libversions.h"     /* 0028: generated, cmake/libversions.cmake */
 #include "settings.h"        /* 0028 */
 #include "i18n.h"            /* u-avoidant-0016 */
+#include "fonts.h"           /* u-avoidant-0017 */
 #include "vol.h"
 #include "wifistore.h"       /* 0051 */
 #include "wifiui.h"          /* 0051 */
@@ -928,15 +929,68 @@ static bool xfer_active(void)
     return x.active;
 }
 
+/* ---- the fonts on the card (u-avoidant-0017) ----------------------------- */
+
+/* A download's result, from fonts_poll() in the wait below, for the menu
+ * to show: English keys, translated where drawn. */
+static const char *s_fonts_head, *s_fonts_body;
+
+/*
+ * Download fonts?, in the screen's language: every character of every
+ * translation is built in (uifont), this screen's among them. Full
+ * screen, as Install? is; the two answers along the foot, Not now at the
+ * left. What is missing is a name's -- a file's, a folder's, a
+ * network's, or an app's -- since the screen's own words are built in.
+ */
+static void fonts_prompt(void)
+{
+    gfx_fill_rect(0, 0, W, H, C_BG);
+    header(_("Download fonts?"), NULL);
+    char size[160];
+    snprintf(size, sizeof size, _("About %u KB, saved to the SD card."), fonts_missing_kb());
+    const int lh = TEXT_H + 10;
+    const int rows = gfx_para_rows(_("Some names need fonts from the internet."), SCALE, W - 2 * PAD);
+    gfx_draw_para(PAD, HEAD_H + 40, _("Some names need fonts from the internet."), SCALE,
+                  W - 2 * PAD, lh, rows, C_TEXT);
+    gfx_draw_para(PAD, HEAD_H + 40 + rows * lh + 30, size, SCALE, W - 2 * PAD, lh, 4, C_DIM);
+    const int bw = (W - 3 * PAD) / 2, by = H - FOOT_H + 20, bh = FOOT_H - 40;
+    button(PAD, by, bw, bh, _("Not now"), C_BTN);
+    button(2 * PAD + bw, by, bw, bh, _("Download"), C_GO);
+    show();
+    int x, y;
+    for (;;) {
+        wait_tap(&x, &y, -1);
+        if (hit(x, y, PAD, by, bw, bh)) {
+            ESP_LOGI(TAG, "fonts: not now");
+            fonts_not_now();
+            return;
+        }
+        if (hit(x, y, 2 * PAD + bw, by, bw, bh)) {
+            ESP_LOGI(TAG, "fonts: download asked for");
+            fonts_download();
+            return;
+        }
+    }
+}
+
 /* A tap, or false when a card or drive came or went, or the console
- * started writing. */
+ * started writing -- u-avoidant-0017: or the fonts loaded changed (the
+ * menu is redrawn with them), a download ended, or the fonts prompt
+ * should come up. */
 static bool tap_or_change(int *x, int *y, uint32_t *gen)
 {
+    uint32_t loaded = gfx_font_loaded();
     for (;;) {
         if (wait_tap(x, y, 500)) return true;
         if (xfer_active()) return false;
         uint32_t g = storage_generation();
         if (g != *gen) { *gen = g; return false; }
+        if (fonts_poll(&s_fonts_head, &s_fonts_body)) return false;
+        if (gfx_font_loaded() != loaded) {
+            gfx_font_wanted_clear();    /* what was missed may be there now */
+            return false;
+        }
+        if (fonts_should_ask()) return false;
     }
 }
 
@@ -947,6 +1001,11 @@ static void menu(void)
     uint32_t gen = 0;
     for (;;) {
         if (xfer_active()) { show_xfer(); rescan = true; }
+        if (s_fonts_head) {             /* u-avoidant-0017 */
+            message(_(s_fonts_head), _(s_fonts_body), C_TEXT);
+            s_fonts_head = s_fonts_body = NULL;
+        }
+        if (fonts_should_ask()) fonts_prompt();
         if (rescan) {
             gen = storage_generation();
             PHASE("scan %s ...", s_dir[0] ? s_dir : "(volumes)");

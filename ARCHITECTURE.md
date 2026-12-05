@@ -1396,3 +1396,74 @@ against ESP-IDF 6.1.1 and feckless-libs at main (v0.13.5), the registry
 components stubbed where these files do not include them. *Not
 checked:* a full build, a Tab5. The translations are Claude's and not
 yet read by a native speaker.
+
+### u-avoidant-0017 -- the fonts from the card, the words built in, and the prompt
+
+`CONFIG_FECKLESS_GFX_FONT_FILES=y` (feckless-libs' 9026), as Defeatist's
+8149 and Errant's 0063: the firmware stops carrying Ark12's whole table
+-- 32,334 glyphs, most of them CJK -- and carries ark12_min (Latin
+through Extended-A) and `main/uifont_tab.c`, the glyphs of every
+character the screen's words use in all seven languages, 790 of them,
+24.7 KB, cut by `m5tab5/tools/gen_uifont.py` from the release's PSF2
+files. `main/uifont.c` wraps `fontfiles_glyph()` (`-Wl,--wrap`), so
+gfx.c asks it before the card's files. Defeatist's 9007, both files.
+
+The table holds the apps' words as well as Avoidant's. An app Avoidant
+runs, in a box or trusted, draws through this firmware's gfx.c, so
+Defeatist's Japanese settings, Errant's Chinese status line and their
+own fonts prompts are drawn from Avoidant's glyphs; with Ark12 gone they
+would be boxes until the card had the fonts. `i18n/apps.txt` lists the
+characters of those apps' words, 773 of them, from their YAML and main/
+literals -- Defeatist at e33a94f with 9009, Errant at 847cc64 with
+0061-0064 -- committed so `gen_uifont.py check` needs only this tree;
+`gen_uifont.py apps <dir>...` rewrites it from the apps' trees.
+
+`main/fonts.c` is Defeatist's: on the card going in it checks each of
+the five files' size and SHA-256 against `gfx_fontfiles.h`, removes a
+stale one and loads the rest; it offers the download when a character
+in no table was drawn while a file is missing, the card is in, the
+internet is up (`net_online()`; the menu's radio is up for NTP when a
+saved network is in range), and some file is not loaded. The prompt is
+the menu's: its wait (tap_or_change()) polls the fonts and comes back
+to redraw when a download ends, when the fonts loaded change (the
+names drawn as boxes come back drawn), or when the prompt should come
+up. Download fonts? is full screen, as Install? is, in the screen's
+language -- its glyphs are in the table -- with what the missing files
+weigh, Not now at the left and Download at the right. Download fetches
+from `GFX_FONT_URL_BASE GFX_FONT_TAG`, the feckless release the build
+was made against, then the licences beside them, and loads; the result
+is a message. Not now asks no more this boot. Translations: Errant's
+and Defeatist's where they have the key, and five new sentences.
+
+What is loaded here is what the apps draw with, and an app's own
+`gfx_font_load()` through the box now loads -- it said NOT_SUPPORTED
+under Avoidant before -- so Defeatist's and Errant's prompts work under
+it too. The files are Defeatist's directory, shared by all three.
+
+**The release must have the files.** GFX_FONT_TAG is the version of the
+feckless_graphics_handler built; feckless-libs' releases carry them
+from v0.13.5 (its 9027 and 9028). This tree's lock still holds 7aa3e09
+(v0.13.2), whose release has none, and whose card fonts were the older
+six (Ark12 and Galmuri11, before feckless-libs' 9032 made them Fusion
+Pixel). The next lock update -- this follows main -- moves it; until
+then a download fails on the release, and `gen_uifont.py check` against
+managed_components/ says the table is stale (it was cut from v0.13.5's
+files). Commit the moved lock with this patch's table, or run
+`./tools/gen_uifont.py` against whatever it moves to.
+
+The licences on the settings page add Fusion Pixel, Cubic 11 and
+Galmuri (`cmake/libversions.cmake`): their glyphs are in the firmware.
+**`sdkconfig.defaults` changed: `rm sdkconfig` before the next build.**
+Proof it took: `fonts: 5 of 5 font files loaded from
+/sd/.feckless/fonts` in the log with a card that has them, at Info.
+
+*Checked:* `make -C m5tab5/test/i18n` with `FECKLESS_GFX` (feckless-libs
+v0.13.5) -- `i18n.py check`, `gen_uifont.py check`, i18ntest over 143
+strings (2281 checks); every character of every translation and of
+apps.txt is in ark12_min or the table. main.c, fonts.c, uifont.c,
+uifont_tab.c, i18n_tab.c, wifiui.c, and feckless's gfx.c and fontfiles.c,
+compiled for the P4 at -O2, -Og and -Os, `-Wall -Werror`, with the new
+sdkconfig, against ESP-IDF 6.1.1, the registry components stubbed where
+these files do not include them. *Not checked:* the link and its wrap,
+a download, a Tab5. The new translations are Claude's and not yet read
+by a native speaker.

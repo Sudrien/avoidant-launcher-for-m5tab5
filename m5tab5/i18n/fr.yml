@@ -24,6 +24,8 @@ fr:
     "%u imports (%u ungrouped)": "%u imports (%u sans groupe)"
     # wifiui.c
     "A password is 8 to 63 characters, or a key of exactly 64 hex digits. This is %u.": "Un mot de passe fait 8 à 63 caractères, ou une clé d'exactement 64 chiffres hexa. Celui-ci en fait %u."
+    # main.c
+    "About %u KB, saved to the SD card.": "Environ %u Ko, enregistrés sur la carte SD."
     # wifiui.c
     "About four seconds.": "Environ quatre secondes."
     # wifiui.c
@@ -32,6 +34,8 @@ fr:
     "Add another": "Un autre"
     # main.c
     "Add from a scan, forget, or import from M5Launcher.": "Ajouter depuis un scan, oublier, ou importer de M5Launcher."
+    # fonts.c
+    "Another download is running; asked again after it.": "Un autre téléchargement est en cours ; redemandé ensuite."
     # main.c, wifiui.c
     "Back": "Retour"
     # main.c
@@ -51,7 +55,15 @@ fr:
     # wifiui.c
     "Done": "Terminé"
     # main.c
+    "Download": "Télécharger"
+    # main.c
+    "Download fonts?": "Télécharger les polices ?"
+    # main.c
     "File types it names:": "Types de fichiers nommés :"
+    # fonts.c
+    "Fonts": "Polices"
+    # fonts.c
+    "Fonts downloaded": "Polices téléchargées"
     # wifiui.c
     "Forget": "Oublier"
     # wifiui.c
@@ -70,6 +82,8 @@ fr:
     "In a box, kept from the rest.": "Dans une boîte, à l'écart du reste."
     # main.c
     "In a box. It uses:": "Dans une boîte. Il utilise :"
+    # fonts.c
+    "In use now, from the SD card.": "Utilisées depuis la carte SD."
     # main.c
     "Install": "Installer"
     # main.c
@@ -124,6 +138,8 @@ fr:
     "No config.conf with a Wi-Fi list on the card or the drive.": "Pas de config.conf avec liste Wi-Fi sur la carte ni la clé."
     # main.c
     "No folders or apps here.": "Aucun dossier ni app ici."
+    # fonts.c
+    "No memory to start the download.": "Pas assez de mémoire pour télécharger."
     # main.c
     "No microSD card or USB drive.": "Pas de carte microSD ni de clé USB."
     # main.c
@@ -132,10 +148,14 @@ fr:
     "No room for a box: %u KB of PSRAM in one block.": "Pas de place pour une boîte : %u Ko de PSRAM d'un bloc."
     # wifiui.c
     "None yet.": "Aucun pour l'instant."
+    # fonts.c
+    "Not all downloaded. The log says why.": "Pas toutes téléchargées. Le journal dit pourquoi."
     # main.c
     "Not booted": "Non démarré"
     # main.c
     "Not installed": "Non installé"
+    # main.c
+    "Not now": "Plus tard"
     # main.c
     "Not read": "Non lu"
     # main.c
@@ -198,6 +218,8 @@ fr:
     "Settings": "Réglages"
     # wifiui.c
     "Show": "Voir"
+    # main.c
+    "Some names need fonts from the internet.": "Des noms ont besoin de polices d'internet."
     # wifiui.c
     "Starting the radio...": "Démarrage de la radio..."
     # wifiui.c

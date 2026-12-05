@@ -199,3 +199,16 @@ CONFIG_BOOTLOADER_REGION_PROTECTION_ENABLE=n
 # configure. Defeatist's u-defeatist-0044 sets the same, with its limit
 # raised for ICY stations; the default of 10 headers is kept here. rm sdkconfig.
 CONFIG_ESP_HTTP_CLIENT_SAVE_RESPONSE_HEADERS=y
+
+# u-avoidant-0017: the fonts from the SD card, not the firmware
+# (feckless-libs 9026), as Defeatist's 8149 and Errant's 0063. The
+# firmware then carries ark12_min (Latin through Extended-A) and
+# main/uifont_tab.c -- every character of Avoidant's words and its apps'
+# (i18n/apps.txt), in all seven languages; any other character is drawn
+# from /sd/.feckless/fonts, which main/fonts.c loads and offers to
+# download. The apps Avoidant runs draw with the same fonts, and their
+# own prompts work under it now (gfx_font_load() said NOT_SUPPORTED
+# before). Proof it took: "fonts: N of 5 font files loaded from
+# /sd/.feckless/fonts" in the log once a card is in, at the Info level
+# (the settings' Console log level). rm sdkconfig.
+CONFIG_FECKLESS_GFX_FONT_FILES=y

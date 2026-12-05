@@ -24,6 +24,8 @@ en:
     "%u imports (%u ungrouped)": ~
     # wifiui.c
     "A password is 8 to 63 characters, or a key of exactly 64 hex digits. This is %u.": ~
+    # main.c
+    "About %u KB, saved to the SD card.": ~
     # wifiui.c
     "About four seconds.": ~
     # wifiui.c
@@ -32,6 +34,8 @@ en:
     "Add another": ~
     # main.c
     "Add from a scan, forget, or import from M5Launcher.": ~
+    # fonts.c
+    "Another download is running; asked again after it.": ~
     # main.c, wifiui.c
     "Back": ~
     # main.c
@@ -51,7 +55,15 @@ en:
     # wifiui.c
     "Done": ~
     # main.c
+    "Download": ~
+    # main.c
+    "Download fonts?": ~
+    # main.c
     "File types it names:": ~
+    # fonts.c
+    "Fonts": ~
+    # fonts.c
+    "Fonts downloaded": ~
     # wifiui.c
     "Forget": ~
     # wifiui.c
@@ -70,6 +82,8 @@ en:
     "In a box, kept from the rest.": ~
     # main.c
     "In a box. It uses:": ~
+    # fonts.c
+    "In use now, from the SD card.": ~
     # main.c
     "Install": ~
     # main.c
@@ -124,6 +138,8 @@ en:
     "No config.conf with a Wi-Fi list on the card or the drive.": ~
     # main.c
     "No folders or apps here.": ~
+    # fonts.c
+    "No memory to start the download.": ~
     # main.c
     "No microSD card or USB drive.": ~
     # main.c
@@ -132,10 +148,14 @@ en:
     "No room for a box: %u KB of PSRAM in one block.": ~
     # wifiui.c
     "None yet.": ~
+    # fonts.c
+    "Not all downloaded. The log says why.": ~
     # main.c
     "Not booted": ~
     # main.c
     "Not installed": ~
+    # main.c
+    "Not now": ~
     # main.c
     "Not read": ~
     # main.c
@@ -198,6 +218,8 @@ en:
     "Settings": ~
     # wifiui.c
     "Show": ~
+    # main.c
+    "Some names need fonts from the internet.": ~
     # wifiui.c
     "Starting the radio...": ~
     # wifiui.c

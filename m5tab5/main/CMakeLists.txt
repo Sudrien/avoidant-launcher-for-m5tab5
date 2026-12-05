@@ -11,6 +11,8 @@ idf_component_register(
          "boxns.c"      # u-avoidant-0004
          "elfperm.c"    # u-avoidant-0009, listed by u-avoidant-0010
          "i18n.c" "i18n_tab.c"   # u-avoidant-0016: the screen's languages (tools/i18n.py)
+         "fonts.c"      # u-avoidant-0017: the card's fonts, and the prompt to fetch them
+         "uifont.c" "uifont_tab.c"   # u-avoidant-0017: the words' glyphs, built in (tools/gen_uifont.py)
     INCLUDE_DIRS "."
     REQUIRES app_update esp_app_format spi_flash esp_partition bootloader_support nvs_flash
              fatfs sdmmc esp_driver_sdmmc esp_driver_usb_serial_jtag vfs
@@ -27,3 +29,10 @@ idf_component_register(
              feckless_mail                           # 0062: mailsend() for a boxed app
              feckless_console                        # u-avoidant-0015: the console, moved there
 )
+
+# u-avoidant-0017: gfx.c's call to the card's fonts lands in uifont.c
+# first, so every language's words -- Avoidant's and its apps' -- draw
+# without the card (tools/gen_uifont.py). -u keeps the wrapper in from
+# libmain.a. Defeatist's 9007.
+target_link_libraries(${COMPONENT_LIB} INTERFACE
+    "-Wl,--wrap=fontfiles_glyph" "-Wl,-u,__wrap_fontfiles_glyph")

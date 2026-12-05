@@ -24,6 +24,8 @@ ja:
     "%u imports (%u ungrouped)": "インポート %u（未分類 %u）"
     # wifiui.c
     "A password is 8 to 63 characters, or a key of exactly 64 hex digits. This is %u.": "パスワードは8〜63文字、またはちょうど64桁の16進キー。これは %u。"
+    # main.c
+    "About %u KB, saved to the SD card.": "約 %u KB、SD カードに保存します。"
     # wifiui.c
     "About four seconds.": "約4秒。"
     # wifiui.c
@@ -32,6 +34,8 @@ ja:
     "Add another": "もう一つ追加"
     # main.c
     "Add from a scan, forget, or import from M5Launcher.": "スキャンから追加、削除、M5Launcher から取込。"
+    # fonts.c
+    "Another download is running; asked again after it.": "別のダウンロード中。終了後に再確認します。"
     # main.c, wifiui.c
     "Back": "戻る"
     # main.c
@@ -51,7 +55,15 @@ ja:
     # wifiui.c
     "Done": "完了"
     # main.c
+    "Download": "ダウンロード"
+    # main.c
+    "Download fonts?": "フォントをダウンロードしますか？"
+    # main.c
     "File types it names:": "名指しするファイル形式:"
+    # fonts.c
+    "Fonts": "フォント"
+    # fonts.c
+    "Fonts downloaded": "フォントを取得しました"
     # wifiui.c
     "Forget": "削除"
     # wifiui.c
@@ -70,6 +82,8 @@ ja:
     "In a box, kept from the rest.": "ボックス内、他から隔離。"
     # main.c
     "In a box. It uses:": "ボックス内。使うもの:"
+    # fonts.c
+    "In use now, from the SD card.": "SD カードから使用中です。"
     # main.c
     "Install": "インストール"
     # main.c
@@ -124,6 +138,8 @@ ja:
     "No config.conf with a Wi-Fi list on the card or the drive.": "カードにもドライブにも Wi-Fi リスト入りの config.conf がありません。"
     # main.c
     "No folders or apps here.": "フォルダもアプリもありません。"
+    # fonts.c
+    "No memory to start the download.": "メモリ不足で開始できません。"
     # main.c
     "No microSD card or USB drive.": "microSD カードも USB ドライブもありません。"
     # main.c
@@ -132,10 +148,14 @@ ja:
     "No room for a box: %u KB of PSRAM in one block.": "ボックスの空きなし: 連続した PSRAM は %u KB。"
     # wifiui.c
     "None yet.": "まだありません。"
+    # fonts.c
+    "Not all downloaded. The log says why.": "一部取得できません。理由はログに。"
     # main.c
     "Not booted": "起動できません"
     # main.c
     "Not installed": "インストールできません"
+    # main.c
+    "Not now": "後で"
     # main.c
     "Not read": "読めません"
     # main.c
@@ -198,6 +218,8 @@ ja:
     "Settings": "設定"
     # wifiui.c
     "Show": "表示"
+    # main.c
+    "Some names need fonts from the internet.": "一部の名前にネットのフォントが必要です。"
     # wifiui.c
     "Starting the radio...": "無線を起動中..."
     # wifiui.c

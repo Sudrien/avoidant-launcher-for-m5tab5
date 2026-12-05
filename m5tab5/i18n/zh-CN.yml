@@ -24,6 +24,8 @@ zh-CN:
     "%u imports (%u ungrouped)": "%u 个导入（%u 个未分组）"
     # wifiui.c
     "A password is 8 to 63 characters, or a key of exactly 64 hex digits. This is %u.": "密码为 8 到 63 个字符，或正好 64 位十六进制密钥。这是 %u 个。"
+    # main.c
+    "About %u KB, saved to the SD card.": "约 %u KB，保存到存储卡。"
     # wifiui.c
     "About four seconds.": "大约四秒。"
     # wifiui.c
@@ -32,6 +34,8 @@ zh-CN:
     "Add another": "再添加一个"
     # main.c
     "Add from a scan, forget, or import from M5Launcher.": "从扫描添加、删除，或从 M5Launcher 导入。"
+    # fonts.c
+    "Another download is running; asked again after it.": "另一个下载正在进行，完成后再询问。"
     # main.c, wifiui.c
     "Back": "返回"
     # main.c
@@ -51,7 +55,15 @@ zh-CN:
     # wifiui.c
     "Done": "完成"
     # main.c
+    "Download": "下载"
+    # main.c
+    "Download fonts?": "下载字体？"
+    # main.c
     "File types it names:": "它提到的文件类型："
+    # fonts.c
+    "Fonts": "字体"
+    # fonts.c
+    "Fonts downloaded": "字体已下载"
     # wifiui.c
     "Forget": "删除"
     # wifiui.c
@@ -70,6 +82,8 @@ zh-CN:
     "In a box, kept from the rest.": "在沙盒中，与其余隔离。"
     # main.c
     "In a box. It uses:": "在沙盒中。它使用："
+    # fonts.c
+    "In use now, from the SD card.": "已在使用，来自存储卡。"
     # main.c
     "Install": "安装"
     # main.c
@@ -124,6 +138,8 @@ zh-CN:
     "No config.conf with a Wi-Fi list on the card or the drive.": "存储卡或U盘上没有带 Wi-Fi 列表的 config.conf。"
     # main.c
     "No folders or apps here.": "这里没有文件夹或应用。"
+    # fonts.c
+    "No memory to start the download.": "内存不足，无法开始下载。"
     # main.c
     "No microSD card or USB drive.": "没有 microSD 卡或U盘。"
     # main.c
@@ -132,10 +148,14 @@ zh-CN:
     "No room for a box: %u KB of PSRAM in one block.": "沙盒空间不足：连续 PSRAM 只有 %u KB。"
     # wifiui.c
     "None yet.": "还没有。"
+    # fonts.c
+    "Not all downloaded. The log says why.": "未全部下载。详见日志。"
     # main.c
     "Not booted": "未启动"
     # main.c
     "Not installed": "未安装"
+    # main.c
+    "Not now": "以后再说"
     # main.c
     "Not read": "未读取"
     # main.c
@@ -198,6 +218,8 @@ zh-CN:
     "Settings": "设置"
     # wifiui.c
     "Show": "显示"
+    # main.c
+    "Some names need fonts from the internet.": "部分名称需要从网络下载字体。"
     # wifiui.c
     "Starting the radio...": "正在启动无线电..."
     # wifiui.c
