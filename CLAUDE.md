@@ -144,8 +144,9 @@ one tag in `main/idf_component.yml` (0030).
   `./tools/gen_uifont.py` (u-avoidant-0017), which builds those
   characters' glyphs in, with `main/uifont_tab.c` in the patch too. The
   table also holds the apps' words, from `i18n/apps.txt`: when
-  Defeatist's or Errant's translations change, `./tools/gen_uifont.py
-  apps <their m5tab5/ folders>` and then `./tools/gen_uifont.py`, and
+  Defeatist's, Errant's or Jinxed's translations change,
+  `./tools/gen_uifont.py apps <their m5tab5/ folders>` and then
+  `./tools/gen_uifont.py`, and
   the comment lines of apps.txt name the commits. A format string
   keeps its key's conversions, in order. A sentence is one key, never
   pieces glued. Log lines, console replies, NVS keys and anything read
