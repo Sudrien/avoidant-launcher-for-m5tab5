@@ -144,8 +144,8 @@ one tag in `main/idf_component.yml` (0030).
   `./tools/gen_uifont.py` (u-avoidant-0017), which builds those
   characters' glyphs in, with `main/uifont_tab.c` in the patch too. The
   table also holds the apps' words, from `i18n/apps.txt`: when
-  Defeatist's, Errant's, Jinxed's or Unprofitable Mahjong's
-  translations change,
+  Defeatist's, Errant's, Jinxed's, Unprofitable Mahjong's or
+  Spurious's translations change,
   `./tools/gen_uifont.py apps <their m5tab5/ folders>` and then
   `./tools/gen_uifont.py`, and
   the comment lines of apps.txt name the commits. A format string
